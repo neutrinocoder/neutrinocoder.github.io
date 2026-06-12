@@ -3,9 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Page</title>
+    <title>Dynamic Template Generator</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 500px; }
+        .input-group { margin-bottom: 15px; }
+        input { padding: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 10px 15px; cursor: pointer; }
+        #outputArea { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background: #f4f4f4; 
+            border-left: 4px solid #007bff; 
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello World!</h1>
+
+    <h2>Fill out the Template</h2>
+    
+    <div class="input-group">
+        <label for="userName">Your Name:</label>
+        <input type="text" id="userName" placeholder="e.g., Ada Lovelace">
+    </div>
+
+    <div class="input-group">
+        <label for="projectTopic">Project Topic:</label>
+        <input type="text" id="projectTopic" placeholder="e.g., HTML5 and JavaScript">
+    </div>
+
+    <button onclick="generateTemplate()">Generate Text</button>
+
+    <div id="outputArea">
+        <em>Your generated template will appear here...</em>
+    </div>
+
+    <script>
+        function generateTemplate() {
+            // 1. Get the values the user typed into the input boxes
+            const name = document.getElementById("userName").value;
+            const topic = document.getElementById("projectTopic").value;
+
+            // 2. Create the template using backticks (`) and ${variables}
+            // The backticks allow the string to span multiple lines cleanly.
+            const myTemplate = `
+                <h3>Status Report</h3>
+                <p><strong>Lead Developer:</strong> ${name}</p>
+                <p><strong>Current Focus:</strong> We are currently building out an architecture based on ${topic}. The system is running nominally.</p>
+            `;
+
+            // 3. Inject the finished HTML template into the output area
+            document.getElementById("outputArea").innerHTML = myTemplate;
+        }
+    </script>
 </body>
 </html>
