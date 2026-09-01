@@ -3,78 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio & Writing</title>
+    <title>Essays & Thought Pieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --border-color: #e2e8f0;
-            --radius: 10px;
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent: #0f172a;
+            --accent-soft: #f1f5f9;
+            --border: #e5e7eb;
+            --border-hover: #cbd5e1;
+            --radius-md: 12px;
+            --radius-sm: 6px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-serif: 'Newsreader', Georgia, serif;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg);
             color: var(--text-primary);
+            font-family: var(--font-sans);
             line-height: 1.6;
-            padding: 2rem 1rem;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .container {
-            max-width: 800px;
+        /* Reading Progress Indicator */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--accent);
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Top Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 900px;
             margin: 0 auto;
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
+            padding: 0 1.5rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        /* Navigation Bar */
+        .brand {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
         nav {
             display: flex;
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding: 0.5rem 1.5rem 0;
-            gap: 0.5rem;
+            gap: 0.25rem;
         }
 
         .tab-btn {
             background: none;
             border: none;
-            padding: 0.75rem 1.25rem;
-            font-size: 0.95rem;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
             font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s ease;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
         }
 
         .tab-btn:hover {
-            color: var(--accent);
+            color: var(--text-primary);
+            background: var(--accent-soft);
         }
 
         .tab-btn.active {
             color: var(--accent);
-            border-bottom-color: var(--accent);
+            background: var(--accent-soft);
+            font-weight: 600;
         }
 
-        /* Content Area */
+        /* Main Container */
+        main {
+            max-width: 900px;
+            margin: 2.5rem auto 5rem;
+            padding: 0 1.5rem;
+            width: 100%;
+            flex: 1;
+        }
+
         .tab-content {
             display: none;
-            padding: 2.5rem;
-            animation: fadeIn 0.2s ease-in-out;
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .tab-content.active {
@@ -82,170 +128,311 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Essay List View */
+        /* Hero / Header within Tabs */
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-top: 0.4rem;
+        }
+
+        /* Essay Directory Cards */
         .essay-list {
             list-style: none;
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
-            margin-top: 1.5rem;
         }
 
-        .essay-item {
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 1.25rem;
-            transition: all 0.2s ease;
+        .essay-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
             cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
         }
 
-        .essay-item:hover {
-            border-color: var(--accent);
+        .essay-card:hover {
+            border-color: var(--border-hover);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
         }
 
-        .essay-item h3 {
-            font-size: 1.2rem;
-            color: var(--text-primary);
-            margin-bottom: 0.35rem;
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        .essay-item p {
+        .card-meta .tag {
+            background: var(--accent-soft);
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
         }
 
-        /* Essay Reader View */
+        .essay-card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+        }
+
+        .essay-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Essay Reader Page */
         .essay-view {
             display: none;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .back-nav {
+            margin-bottom: 2rem;
         }
 
         .back-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            background: none;
-            border: 1px solid var(--border-color);
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
+            gap: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
-            margin-bottom: 1.5rem;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
         .back-btn:hover {
-            background-color: var(--bg-color);
+            background: var(--accent-soft);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+        }
+
+        /* Reader Typography */
+        .essay-header {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .essay-header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
             color: var(--text-primary);
         }
 
-        .essay-article h1 {
-            font-size: 1.8rem;
-            line-height: 1.3;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
+        .reader-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
         }
 
-        .essay-article p {
-            margin-bottom: 1.25rem;
-            color: #334155;
-            font-size: 1.05rem;
-            text-align: justify;
+        .reader-body {
+            font-family: var(--font-serif);
+            font-size: 1.22rem;
+            line-height: 1.8;
+            color: #27272a;
         }
 
-        .essay-article p:last-child {
-            margin-bottom: 0;
+        .reader-body p {
+            margin-bottom: 1.75rem;
+            text-wrap: pretty;
+        }
+
+        .reader-body p:first-of-type::first-letter {
+            font-size: 3.2rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.6rem;
+            margin-top: 0.2rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Simple Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            background: var(--surface);
+        }
+
+        @media (max-width: 640px) {
+            .essay-header h1 { font-size: 1.85rem; }
+            .reader-body { font-size: 1.1rem; }
+            .section-title { font-size: 1.6rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <nav>
-        <button class="tab-btn active" onclick="switchTab('home')">Home</button>
-        <button class="tab-btn" onclick="switchTab('essays')">Essays</button>
-        <button class="tab-btn" onclick="switchTab('projects')">Projects</button>
-        <button class="tab-btn" onclick="switchTab('about')">About</button>
-    </nav>
+<div id="progress-bar"></div>
 
+<header>
+    <div class="nav-container">
+        <a href="#" class="brand" onclick="switchTab('home')">Notebook</a>
+        <nav>
+            <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+            <button class="tab-btn" onclick="switchTab('essays')">Essays</button>
+            <button class="tab-btn" onclick="switchTab('projects')">Projects</button>
+            <button class="tab-btn" onclick="switchTab('about')">About</button>
+        </nav>
+    </div>
+</header>
+
+<main>
     <div id="home" class="tab-content active">
-        <h2>Welcome</h2>
-        <p style="margin-top: 1rem; color: var(--text-secondary);">
-            Welcome to my personal website. Head over to the <strong style="color: var(--accent); cursor: pointer;" onclick="switchTab('essays')">Essays</strong> tab to read my latest writing and philosophical explorations.
-        </p>
+        <div class="section-header">
+            <h1 class="section-title">Overview</h1>
+            <p class="section-subtitle">Writings, research, and technical notes.</p>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Featured Reading</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+                Explore philosophical inquiries on identity, consciousness, and social structures.
+            </p>
+            <button class="back-btn" onclick="switchTab('essays'); openEssay('essay-identity');">Read Latest Essay →</button>
+        </div>
     </div>
 
     <div id="essays" class="tab-content">
         <div id="essays-list-view">
-            <h2>Essays</h2>
-            <p style="color: var(--text-secondary); margin-top: 0.25rem;">A collection of my thoughts, arguments, and essays.</p>
+            <div class="section-header">
+                <h1 class="section-title">Essays</h1>
+                <p class="section-subtitle">Long-form philosophical and critical essays.</p>
+            </div>
 
             <ul class="essay-list">
-                <li class="essay-item" onclick="openEssay('essay-identity')">
+                <li class="essay-card" onclick="openEssay('essay-identity')">
+                    <div class="card-meta">
+                        <span class="tag">Philosophy</span>
+                        <span>•</span>
+                        <span>4 min read</span>
+                    </div>
                     <h3>The Illusion of the Intrinsic Self: Identity as a Social Construct</h3>
-                    <p>An exploration of why identity is neither strictly biological nor intrinsic, but an emergent property of society and environment.</p>
+                    <p>An argument that identity is neither biological nor intrinsic to the isolated mind, but an emergent construct shaped entirely by contrast and social interaction.</p>
                 </li>
                 </ul>
         </div>
 
         <div id="essay-identity" class="essay-view">
-            <button class="back-btn" onclick="closeEssay('essay-identity')">← Back to Essays</button>
-            <article class="essay-article">
-                <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
-                
-                <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as Christianity, identity is the soul—the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since, in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
+            <div class="back-nav">
+                <button class="back-btn" onclick="closeEssay('essay-identity')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Back to Essays
+                </button>
+            </div>
 
-                <p>Firstly, if every single person throughout the world were identical—they have the same body and emotional tendencies—I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc.) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
+            <article>
+                <header class="essay-header">
+                    <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
+                    <div class="reader-meta">
+                        <span style="font-weight: 600; color: var(--text-primary);">Philosophy</span>
+                        <span>•</span>
+                        <span>4 min read</span>
+                    </div>
+                </header>
 
-                <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
+                <div class="reader-body">
+                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as Christianity, identity is the soul—the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since, in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
 
-                <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above—selfishness is a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
+                    <p>Firstly, if every single person throughout the world were identical—they have the same body and emotional tendencies—I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc.) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
 
-                <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
+                    <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
 
-                <p>Additionally, we adopt roles given to us. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
+                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above—selfishness is a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
 
-                <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies (such as those from the University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful—they are just an extremely complicated mélange of primordial instincts. Moreover, thoughts are heavily influenced by our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
+                    <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
 
-                <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe—ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment, and experiences I have lived through.</p>
+                    <p>Additionally, we adopt roles given to us. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
+
+                    <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies (such as those from the University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful—they are just an extremely complicated mélange of primordial instincts. Moreover, thoughts are heavily influenced by our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
+
+                    <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe—ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment, and experiences I have lived through.</p>
+                </div>
             </article>
         </div>
     </div>
 
     <div id="projects" class="tab-content">
-        <h2>Projects</h2>
-        <p style="margin-top: 1rem; color: var(--text-secondary);">Project showcases will go here.</p>
+        <div class="section-header">
+            <h1 class="section-title">Projects</h1>
+            <p class="section-subtitle">Selected technical builds and software repositories.</p>
+        </div>
+        <p style="color: var(--text-secondary);">Project directory coming soon.</p>
     </div>
 
     <div id="about" class="tab-content">
-        <h2>About Me</h2>
-        <p style="margin-top: 1rem; color: var(--text-secondary);">About details will go here.</p>
+        <div class="section-header">
+            <h1 class="section-title">About</h1>
+            <p class="section-subtitle">Background, interests, and profile.</p>
+        </div>
+        <p style="color: var(--text-secondary);">Profile details coming soon.</p>
     </div>
-</div>
+</main>
+
+<footer>
+    <p>© 2026 • Published with minimal web design.</p>
+</footer>
 
 <script>
-    // Tab switcher
+    // Tab switching logic
     function switchTab(tabId) {
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-        // Activate button and container
-        const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => 
-            btn.textContent.trim().toLowerCase() === tabId.toLowerCase()
+        const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(
+            btn => btn.textContent.trim().toLowerCase() === tabId.toLowerCase()
         );
-        if (activeBtn) activeBtn.classList.add('active');
-        
-        const targetTab = document.getElementById(tabId);
-        if (targetTab) targetTab.classList.add('active');
+        if (targetBtn) targetBtn.classList.add('active');
 
-        // Reset essay view when switching back to essays tab
+        const targetContent = document.getElementById(tabId);
+        if (targetContent) targetContent.classList.add('active');
+
+        // Reset scroll position and reader view
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (tabId === 'essays') {
             document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
             document.getElementById('essays-list-view').style.display = 'block';
@@ -256,15 +443,27 @@
     function openEssay(essayId) {
         document.getElementById('essays-list-view').style.display = 'none';
         const view = document.getElementById(essayId);
-        if (view) view.style.display = 'block';
+        if (view) {
+            view.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 
-    // Close essay reader and return to list
+    // Close essay reader
     function closeEssay(essayId) {
         const view = document.getElementById(essayId);
         if (view) view.style.display = 'none';
         document.getElementById('essays-list-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // Dynamic Reading Progress Bar
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+    });
 </script>
 
 </body>
