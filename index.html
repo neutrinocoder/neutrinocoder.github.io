@@ -572,55 +572,181 @@
             flex: 1;
         }
 
-        /* Music Tab Showcase */
-        .music-item {
+        /* Music Tab & YouTube Manager */
+        .music-add-card {
             background: #ffffff;
             border: 1px solid var(--border-crimson);
-            border-radius: 10px;
-            padding: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            margin-bottom: 1.25rem;
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
             box-shadow: var(--shadow-soft);
+        }
+
+        .music-add-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        .music-info {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
-        .music-cover {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--crimson-primary), var(--gold-primary));
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            font-size: 1.5rem;
-            border: 1px solid var(--gold-primary);
-        }
-
-        .music-details h4 {
+        .music-add-header h3 {
             font-family: var(--font-display);
-            font-size: 1.1rem;
-            color: #111827;
+            font-size: 1.25rem;
+            color: var(--crimson-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .music-details span {
-            font-size: 0.85rem;
-            color: #786f66;
+        .music-form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr auto;
+            gap: 0.75rem;
+            align-items: end;
         }
 
-        audio {
-            accent-color: var(--crimson-primary);
-            max-width: 280px;
-            height: 40px;
+        @media (max-width: 860px) {
+            .music-form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .music-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .music-form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .music-input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border-crimson);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            background: var(--cream);
+            color: var(--charcoal);
+            transition: all 0.2s ease;
+        }
+
+        .music-input:focus {
+            outline: none;
+            border-color: var(--crimson-bright);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(173, 24, 41, 0.12);
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .music-card {
+            background: #ffffff;
+            border: 1px solid var(--border-crimson);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .music-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-bold);
+        }
+
+        .music-player-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: #000000;
+        }
+
+        .music-player-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .music-card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .music-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .music-card-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--charcoal);
+            margin-bottom: 0.35rem;
+            line-height: 1.35;
+        }
+
+        .music-card-desc {
+            font-size: 0.88rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .music-card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            padding-top: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .music-remove-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.15s;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .music-remove-btn:hover {
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.08);
+        }
+
+        .music-empty-state {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: #ffffff;
+            border: 1px dashed var(--border-crimson);
+            border-radius: 12px;
+            color: #64748b;
         }
 
         /* Footer */
@@ -872,7 +998,7 @@
                     <p>Navigate a procedural obstacle platform, avoid gaps and barriers, and rack up distance in this 3D physics runner.</p>
                 </div>
                 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                    <button class="btn-action" onclick="launchGame('games/3dballgame/index.html', '3D Ball Game')">Launch Game 🕹</button>
+                    <button class="btn-action" onclick="launchGame('https://neutrinocoder.github.io/3dballgame/', '3D Ball Game')">Launch Game 🕹</button>
                     <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: var(--cream-alt); color: var(--crimson-primary); border: 1px solid var(--border-crimson);">
                         GitHub Repo ↗
                     </a>
@@ -897,44 +1023,48 @@
     <div id="music" class="tab-content">
         <div class="page-banner">
             <h1 class="page-title">Music & Compositions</h1>
-            <p class="page-subtitle">Audio recordings, orchestral motifs, and experimental soundscapes.</p>
+            <p class="page-subtitle">Audio recordings, orchestral motifs, and curated tracks from YouTube.</p>
         </div>
 
-        <div style="background: #ffffff; border: 1px solid var(--border-crimson); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow-soft);">
-            <div class="music-item">
-                <div class="music-info">
-                    <div class="music-cover">🎹</div>
-                    <div class="music-details">
-                        <h4>Samsara in D Minor</h4>
-                        <span>Classical / Ambient Orchestral • 3:42</span>
-                    </div>
-                </div>
-                <audio controls>
-                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
+        <!-- Add YouTube Track Card -->
+        <div class="music-add-card">
+            <div class="music-add-header">
+                <h3><span>🎵</span> Store a New Track</h3>
+                <span style="font-size: 0.82rem; color: #786f66;">Supports standard YouTube, youtu.be, & YouTube Music links</span>
             </div>
-
-            <div class="music-item">
-                <div class="music-info">
-                    <div class="music-cover">🎻</div>
-                    <div class="music-details">
-                        <h4>The Five Aggregates</h4>
-                        <span>Cinematic Strings & Synthesizer • 4:15</span>
+            <form id="music-add-form" onsubmit="handleTrackSubmit(event)">
+                <div class="music-form-grid">
+                    <div class="music-form-group">
+                        <label for="yt-url-input">YouTube Link</label>
+                        <input type="url" id="yt-url-input" class="music-input" placeholder="https://www.youtube.com/watch?v=..." required>
                     </div>
+                    <div class="music-form-group">
+                        <label for="yt-title-input">Track Title</label>
+                        <input type="text" id="yt-title-input" class="music-input" placeholder="e.g. Moonlight Sonata" required>
+                    </div>
+                    <div class="music-form-group">
+                        <label for="yt-desc-input">Artist / Genre (Optional)</label>
+                        <input type="text" id="yt-desc-input" class="music-input" placeholder="e.g. Classical / Piano">
+                    </div>
+                    <button type="submit" class="btn-action" style="padding: 0.65rem 1.25rem; font-size: 0.9rem; white-space: nowrap;">Save Track ➕</button>
                 </div>
-                <audio controls>
-                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </div>
+            </form>
+        </div>
 
-            <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--cream-alt); border-radius: 8px; border: 1px solid var(--border-gold);">
-                <strong style="color: var(--crimson-dark);">How to publish more tracks:</strong>
-                <p style="font-size: 0.9rem; color: #554e47; margin-top: 0.25rem;">
-                    Place your <code>.mp3</code> files in an <code>audio/</code> folder next to this HTML file, then change the <code>&lt;source src="..."&gt;</code> attribute to point directly to your file (e.g. <code>audio/my-song.mp3</code>).
+        <!-- Dynamic Music Grid -->
+        <div id="music-tracks-container" class="music-grid">
+            <!-- Populated dynamically by JavaScript -->
+        </div>
+
+        <!-- Storage Info Card -->
+        <div style="margin-top: 2rem; padding: 1.25rem; background: var(--cream-alt); border-radius: 8px; border: 1px solid var(--border-gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <strong style="color: var(--crimson-dark);">Storage & Sync Tip:</strong>
+                <p style="font-size: 0.88rem; color: #554e47; margin-top: 0.25rem;">
+                    Tracks added through this form are saved in your browser's local storage. You can also define permanent tracks in <code>DEFAULT_TRACKS</code> in this file's JavaScript.
                 </p>
             </div>
+            <button class="back-btn" onclick="clearAllCustomTracks()" style="padding: 0.4rem 0.85rem; font-size: 0.78rem;">Reset Saved Tracks 🔄</button>
         </div>
     </div>
 
@@ -991,6 +1121,10 @@
         if (tabId === 'essays') {
             document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
             document.getElementById('essays-list-view').style.display = 'block';
+        }
+
+        if (tabId === 'music') {
+            renderMusicTracks();
         }
     }
 
@@ -1055,6 +1189,154 @@
         if (frame.src && frame.src !== window.location.href) {
             frame.src = frame.src;
         }
+    }
+
+    // ==========================================
+    // YOUTUBE MUSIC CONTROLLER & LOCAL STORAGE
+    // ==========================================
+    const MUSIC_STORAGE_KEY = 'creator_portfolio_music_tracks';
+
+    // Default permanent tracks (add permanent tracks here to share with all visitors)
+    const DEFAULT_TRACKS = [];
+
+    function extractYouTubeId(url) {
+        if (!url) return null;
+        const trimmed = url.trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+            return trimmed;
+        }
+        const regExp = /(?:youtube(?:-nocookie)?\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/;
+        const match = trimmed.match(regExp);
+        return (match && match[1]) ? match[1] : null;
+    }
+
+    function getStoredTracks() {
+        try {
+            const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
+            if (raw) {
+                return JSON.parse(raw);
+            }
+        } catch (e) {
+            console.error('Error loading stored tracks:', e);
+        }
+        return [...DEFAULT_TRACKS];
+    }
+
+    function saveStoredTracks(tracks) {
+        try {
+            localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify(tracks));
+        } catch (e) {
+            console.error('Error saving tracks:', e);
+        }
+    }
+
+    function renderMusicTracks() {
+        const container = document.getElementById('music-tracks-container');
+        if (!container) return;
+
+        const tracks = getStoredTracks();
+
+        if (tracks.length === 0) {
+            container.className = '';
+            container.innerHTML = `
+                <div class="music-empty-state">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">🎵</div>
+                    <h3 style="font-family: var(--font-display); color: var(--crimson-dark); margin-bottom: 0.5rem;">No Music Tracks Saved Yet</h3>
+                    <p style="max-width: 480px; margin: 0 auto; line-height: 1.6;">Paste any YouTube or YouTube Music link in the form above and click <strong>"Save Track"</strong> to build your music collection.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.className = 'music-grid';
+        container.innerHTML = tracks.map(track => `
+            <div class="music-card">
+                <div class="music-player-container">
+                    <iframe 
+                        src="https://www.youtube-nocookie.com/embed/${track.youtubeId}" 
+                        title="${escapeHtml(track.title)}" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="music-card-body">
+                    <div>
+                        <div class="music-card-meta">
+                            <span class="tag-pill">${escapeHtml(track.genre || 'YouTube Track')}</span>
+                        </div>
+                        <h4 class="music-card-title">${escapeHtml(track.title)}</h4>
+                        <p class="music-card-desc">${escapeHtml(track.desc || '')}</p>
+                    </div>
+                    <div class="music-card-actions">
+                        <a href="https://www.youtube.com/watch?v=${track.youtubeId}" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: var(--crimson-primary); text-decoration: none; font-weight: 600;">
+                            Open on YouTube ↗
+                        </a>
+                        <button class="music-remove-btn" onclick="removeMusicTrack('${track.id}')">Remove ✕</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function handleTrackSubmit(event) {
+        event.preventDefault();
+        const urlInput = document.getElementById('yt-url-input');
+        const titleInput = document.getElementById('yt-title-input');
+        const descInput = document.getElementById('yt-desc-input');
+
+        const ytId = extractYouTubeId(urlInput.value);
+        if (!ytId) {
+            alert('Could not parse a valid YouTube Video ID from this link. Please check the URL.');
+            return;
+        }
+
+        const newTrack = {
+            id: 'track_' + Date.now(),
+            youtubeId: ytId,
+            title: titleInput.value.trim(),
+            genre: descInput.value.trim() || 'YouTube Track',
+            desc: `Added on ${new Date().toLocaleDateString()}`
+        };
+
+        const tracks = getStoredTracks();
+        tracks.unshift(newTrack);
+        saveStoredTracks(tracks);
+        renderMusicTracks();
+
+        urlInput.value = '';
+        titleInput.value = '';
+        descInput.value = '';
+    }
+
+    function removeMusicTrack(trackId) {
+        const tracks = getStoredTracks().filter(t => t.id !== trackId);
+        saveStoredTracks(tracks);
+        renderMusicTracks();
+    }
+
+    function clearAllCustomTracks() {
+        if (confirm('Are you sure you want to clear your saved YouTube songs?')) {
+            localStorage.removeItem(MUSIC_STORAGE_KEY);
+            renderMusicTracks();
+        }
+    }
+
+    // Initialize tracks on load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderMusicTracks);
+    } else {
+        renderMusicTracks();
     }
 </script>
 
