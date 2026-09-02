@@ -132,7 +132,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hero / Header within Tabs */
+        /* Header within Tabs */
         .section-header {
             margin-bottom: 2.5rem;
         }
@@ -250,7 +250,7 @@
         }
 
         .essay-header h1 {
-            font-size: 2.4rem;
+            font-size: 2.35rem;
             font-weight: 700;
             line-height: 1.25;
             letter-spacing: -0.03em;
@@ -289,7 +289,6 @@
             color: var(--text-primary);
         }
 
-        /* Simple Footer */
         footer {
             border-top: 1px solid var(--border);
             padding: 2rem 0;
@@ -329,11 +328,11 @@
             <p class="section-subtitle">Writings, research, and technical notes.</p>
         </div>
         <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Featured Reading</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Featured Essays</h2>
             <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Explore philosophical inquiries on identity, consciousness, and social structures.
+                Browse philosophical inquiries into consciousness, Buddhist metaphysics, and the construct of the self.
             </p>
-            <button class="back-btn" onclick="switchTab('essays'); openEssay('essay-identity');">Read Latest Essay →</button>
+            <button class="back-btn" onclick="switchTab('essays');">Browse All Essays →</button>
         </div>
     </div>
 
@@ -345,6 +344,16 @@
             </div>
 
             <ul class="essay-list">
+                <li class="essay-card" onclick="openEssay('essay-anatta')">
+                    <div class="card-meta">
+                        <span class="tag">Philosophy & Religion</span>
+                        <span>•</span>
+                        <span>4 min read</span>
+                    </div>
+                    <h3>The Buddha’s Most Important Insight: Evaluating Anatta and the Illusion of Self</h3>
+                    <p>An examination of anatta (non-self), the 5 aggregates, modern neuroscience, and why isolating anatta from anicca and dukkha contradicts Buddhist philosophy.</p>
+                </li>
+
                 <li class="essay-card" onclick="openEssay('essay-identity')">
                     <div class="card-meta">
                         <span class="tag">Philosophy</span>
@@ -354,7 +363,7 @@
                     <h3>The Illusion of the Intrinsic Self: Identity as a Social Construct</h3>
                     <p>An argument that identity is neither biological nor intrinsic to the isolated mind, but an emergent construct shaped entirely by contrast and social interaction.</p>
                 </li>
-                </ul>
+            </ul>
         </div>
 
         <div id="essay-identity" class="essay-view">
@@ -391,6 +400,44 @@
                     <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies (such as those from the University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful—they are just an extremely complicated mélange of primordial instincts. Moreover, thoughts are heavily influenced by our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
 
                     <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe—ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment, and experiences I have lived through.</p>
+                </div>
+            </article>
+        </div>
+
+        <div id="essay-anatta" class="essay-view">
+            <div class="back-nav">
+                <button class="back-btn" onclick="closeEssay('essay-anatta')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Back to Essays
+                </button>
+            </div>
+
+            <article>
+                <header class="essay-header">
+                    <h1>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h1>
+                    <div class="reader-meta">
+                        <span style="font-weight: 600; color: var(--text-primary);">Philosophy & Religion</span>
+                        <span>•</span>
+                        <span>4 min read</span>
+                    </div>
+                </header>
+
+                <div class="reader-body">
+                    <p>The ultimate epitome of Buddhist practice is the achievement of enlightenment—Bodhi. In order to guide followers toward achieving this awakened state, the Buddha teaches the foundational principle of anatta, a concept that literally translates to having no permanent soul or fundamental, unchanging self. By fully embracing this radical idea, the Buddha argues that an individual can successfully overcome the suffering that characterises human existence. However, granting anatta the most importance directly contradicts the philosophy itself.</p>
+
+                    <p>The meaning of Anatta is having no self or no soul. This means people do not inherently have an identity. Instead, the sense of self is made of the 5 aggregates. These are form, sensation, perception, mental formations, and consciousness. It is thought that the overlapping of these components constitutes a being's personality and experience. Together, the 5 aggregates can create emergent properties such as consciousness and are subject to change. Buddhism teaches that if one learns to let the rigid idea of self go, then they can separate their suffering from their experience. When the illusion of the ego is removed, one naturally becomes significantly more compassionate and empathetic toward all living beings, as the boundaries between the self and the rest of the world begin to dissolve. However, strictly arguing that anatta is the single most important insight is a vast oversimplification of a highly complex philosophy. In reality, the Buddha’s extensive teachings were never meant to be ordered or distinguished from one another. Much like the fluid idea of anatta itself, the teachings are inherently connected.</p>
+
+                    <p>All of the major core tenets of Buddhism function together. Concepts such as Karma (the universal law of cause and effect), Nirvana (the ultimate liberation and sustained state of supreme enlightenment), and Samsara (the continuous cycle of life, death, and rebirth) do not exist alone; they all interact deeply with principles such as anatta within an intricate, beautifully woven web of spiritual teachings. One cannot fully understand a soul-less world without the key principles of anicca or enlightenment itself.</p>
+
+                    <p>Anatta provides a crucial philosophical baseline for Buddhism. It establishes a view of reality where everything we perceive is merely a temporary, ever-shifting mixture of physical and mental elements. Within this framework, what we hold on to as the "self" is revealed to be nothing more than a powerful mental construct, a persistent illusion fabricated by the mind. With this base theory securely in place, all of the other spiritual principles logically fit on top of this fundamental idea, building a cohesive path to liberation.</p>
+
+                    <p>Yet, this baseline requires the support of the broader philosophy to be fully realized. Other core tenets, specifically the other two marks of existence—anicca (impermanence) and dukkha (suffering)—are precisely what allow anatta to make rational sense. Standing entirely alone, anatta cannot be fully comprehended without the vital accompanying idea of anicca, the universal truth that absolutely everything is impermanent. Because everything in the universe is continuously changing, a permanent, static self simply cannot exist, linking these essential insights together.</p>
+
+                    <p>On the other hand, according to neuroscience, the idea of anatta correlates exactly to scientific findings. For instance, the psychologist Bruce Hood thought that "The self is not a thing but a process—a constantly shifting illusion... We are a narrative that our brain constructs." There is analytical proof from testing on people with amnesia that identity is not a permanent entity; instead it is a mental construct. This is exactly the same idea as the Buddha’s anatta, except proven thousands of years later.</p>
+
+                    <p>Although anatta’s profound impact still lasts, and is proven, anatta on its own cannot stop suffering. The Buddha’s quote: “This is called a thicket of views, a wilderness of views, a contortion of views, a writhing of views, a fetter of views. Bound by a fetter of views, the uninstructed run-of-the-mill person is not freed from birth, aging, & death, from sorrow, lamentation, pain, distress, & despair. He is not freed, I tell you, from suffering & stress.” This quote explicitly portrays anatta as not a goal in itself, but as a tool. Buddhism teaches that anatta is a way of thought, not an idea that can actually help the world as it is. Still, anatta can be used alongside other core principles of Buddhism to alleviate suffering from the world.</p>
+
+                    <p>In conclusion, I believe that anatta is a groundbreaking idea that is still weathering the storms of time even today. However, even though it is undoubtedly the bedrock of all Buddhist beliefs, teachings, and the path to enlightenment, anatta itself is not the answer to suffering—Buddhism’s main problem. Instead, it is the groundwork for other principles, such as the four noble truths, to solve the problem of suffering together.</p>
                 </div>
             </article>
         </div>
@@ -442,6 +489,8 @@
     // Open essay reader
     function openEssay(essayId) {
         document.getElementById('essays-list-view').style.display = 'none';
+        document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
+        
         const view = document.getElementById(essayId);
         if (view) {
             view.style.display = 'block';
