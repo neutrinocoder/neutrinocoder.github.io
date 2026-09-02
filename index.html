@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
             --crimson-dark: #630c16;
@@ -46,7 +47,7 @@
             flex-direction: column;
         }
 
-        /* Reading Progress Bar (Fixed at top) */
+        /* Reading Progress Bar */
         #progress-bar {
             position: fixed;
             top: 0;
@@ -58,7 +59,7 @@
             box-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
         }
 
-        /* Static Header (Scrolls away naturally) */
+        /* Header */
         header {
             background: linear-gradient(180deg, var(--crimson-dark) 0%, var(--crimson-primary) 100%);
             border-bottom: 3px solid var(--gold-primary);
@@ -173,7 +174,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Section Headings */
         .page-banner {
             border-left: 5px solid var(--crimson-primary);
             padding-left: 1.25rem;
@@ -370,7 +370,6 @@
             border: 1px solid var(--border-crimson);
         }
 
-        /* High Legibility Essay Titles (Charcoal/Black instead of red) */
         .essay-card h3 {
             font-family: var(--font-display);
             font-size: 1.45rem;
@@ -467,70 +466,67 @@
             font-weight: 900;
         }
 
-        /* Games Tab Showcase */
-        .showcase-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        .showcase-card {
-            background: #ffffff;
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .game-screen {
-            background: #110e0c;
-            border-bottom: 3px solid var(--gold-primary);
-            padding: 2.5rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 280px;
-            color: #ffffff;
-            text-align: center;
+        /* 3D Ball Game Live Player Container */
+        .game-canvas-wrapper {
             position: relative;
+            width: 100%;
+            height: 480px;
+            background: #09090b;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            border-bottom: 3px solid var(--gold-primary);
         }
 
-        .game-preview-sphere {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04, #630c16);
-            box-shadow: 0 0 25px rgba(234, 179, 8, 0.6);
-            margin-bottom: 1.25rem;
-            animation: floatBall 3s ease-in-out infinite alternate;
+        #game-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
-        @keyframes floatBall {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-12px); }
+        .game-ui {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            color: #ffffff;
+            font-family: var(--font-body);
+            pointer-events: none;
+            z-index: 10;
         }
 
-        .showcase-details {
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .game-ui .score-box {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
         }
 
-        .showcase-details h3 {
+        .game-ui .instructions {
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .game-overlay-msg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(17, 24, 39, 0.92);
+            border: 2px solid var(--gold-primary);
+            padding: 1.75rem 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            color: #ffffff;
+            display: none;
+            z-index: 20;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        .game-overlay-msg h2 {
             font-family: var(--font-display);
-            font-size: 1.5rem;
-            color: #111827;
+            color: var(--gold-primary);
             margin-bottom: 0.5rem;
-        }
-
-        .showcase-details p {
-            color: #554e47;
-            font-size: 1rem;
-            margin-bottom: 1.5rem;
         }
 
         /* Music Tab Showcase */
@@ -605,6 +601,7 @@
             .reader-body { font-size: 1.1rem; }
             .hero-banner h1 { font-size: 1.85rem; }
             nav { width: 100%; justify-content: flex-start; overflow-x: auto; }
+            .game-canvas-wrapper { height: 350px; }
         }
     </style>
 </head>
@@ -655,10 +652,10 @@
 
             <span class="hero-badge">Personal Portfolio</span>
             <h1>Inquiry, Code & <span>Sound</span></h1>
-            <p>A repository of long-form philosophical essays, interactive game projects, original audio compositions, and analytical frameworks.</p>
+            <p>A repository of long-form philosophical essays, interactive 3D game physics, original audio compositions, and analytical frameworks.</p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <button class="btn-action" onclick="switchTab('essays')">Explore Essays →</button>
-                <button class="btn-action" style="background: rgba(255,255,255,0.15); border: 1px solid var(--gold-primary);" onclick="switchTab('games')">Play Games 🎮</button>
+                <button class="btn-action" style="background: rgba(255,255,255,0.15); border: 1px solid var(--gold-primary);" onclick="switchTab('games')">Play 3D Ball Game 🎮</button>
             </div>
         </div>
 
@@ -681,9 +678,9 @@
                 <div>
                     <div class="hub-icon">🎮</div>
                     <h3>Interactive Games</h3>
-                    <p>3D physics projects, game experiments, and playable mechanics built directly for the browser.</p>
+                    <p>Play the native 3D Ball Game built in Three.js right inside your browser with physics and obstacle courses.</p>
                 </div>
-                <button class="btn-action" onclick="switchTab('games')">Launch Games →</button>
+                <button class="btn-action" onclick="switchTab('games')">Launch 3D Game →</button>
             </div>
 
             <div class="hub-card">
@@ -776,10 +773,10 @@
                     </div>
                 </header>
                 <div class="reader-body">
-                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
+                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In  the following essay, I shall try to prove this point.</p>
                     <p>Firstly, if every single person throughout the world were identical - they have the same body and emotional tendencies - I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
                     <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
-                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
+                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities. </p>
                     <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
                     <p>Additionally, we adopt roles given to use. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
                     <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies(University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful - they are just an extremely complicated melange of primordial instincts. Moreover, thoughts are heavily influenced from our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
@@ -791,35 +788,36 @@
 
     <div id="games" class="tab-content">
         <div class="page-banner">
-            <h1 class="page-title">Games & Interactive Media</h1>
-            <p class="page-subtitle">Publishing indie game builds, physics experiments, and playable 3D games.</p>
+            <h1 class="page-title">3D Ball Game</h1>
+            <p class="page-subtitle">Native 3D physics runner running live directly in this page.</p>
         </div>
 
-        <div class="showcase-grid">
-            <div class="showcase-card">
-                <div class="game-screen">
-                    <div class="game-preview-sphere"></div>
-                    <p style="font-family: var(--font-display); font-size: 1.4rem; color: var(--gold-light); font-weight: 700;">3D BALL GAME</p>
-                    <p style="font-size: 0.95rem; color: #fef08a; margin-top: 0.25rem;">Interactive 3D Physics Simulation & Gameplay</p>
+        <div style="background: #ffffff; border: 1px solid var(--border-gold); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-bold);">
+            <div class="game-canvas-wrapper" id="game-wrapper">
+                <canvas id="game-canvas"></canvas>
+                
+                <div class="game-ui">
+                    <div class="score-box">DISTANCE: <span id="game-score">0</span>m</div>
+                    <div class="instructions">Controls: <strong>A / D</strong> or <strong>← / →</strong> to steer | <strong>SPACE</strong> to Jump</div>
                 </div>
-                <div class="showcase-details">
-                    <div>
-                        <div class="card-meta">
-                            <span class="tag-pill">3D / WebGL</span>
-                            <span>•</span>
-                            <span>GitHub Release</span>
-                        </div>
-                        <h3>3D Ball Game</h3>
-                        <p>A 3D ball simulation game incorporating custom physics, obstacle navigation, and interactive player control in a 3D environment.</p>
-                    </div>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action">
-                            View on GitHub ↗
-                        </a>
-                        <a href="https://neutrinocoder.github.io/3dballgame/" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: rgba(138, 19, 33, 0.1); color: var(--crimson-primary); border: 1px solid var(--border-crimson);">
-                            Play Fullscreen 🎮
-                        </a>
-                    </div>
+
+                <div id="game-over-screen" class="game-overlay-msg">
+                    <h2>RUN FAILED!</h2>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">You tumbled off the platform or hit an obstacle.</p>
+                    <button class="btn-action" onclick="resetGame()" style="margin: 0 auto;">Try Again 🔄</button>
+                </div>
+            </div>
+
+            <div style="padding: 1.75rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.25rem; color: #111827;">3D Ball Obstacle Course</h3>
+                    <p style="color: #64748b; font-size: 0.95rem;">Steer your ball down the procedural track, dodge red obstacles, and beat your distance record.</p>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="btn-action" onclick="resetGame()">Restart Run</button>
+                    <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: var(--cream-alt); color: var(--crimson-primary); border: 1px solid var(--border-crimson);">
+                        View GitHub Repo ↗
+                    </a>
                 </div>
             </div>
         </div>
@@ -879,7 +877,7 @@
             <p style="color: #64748b; margin-bottom: 1.5rem;">Selected software repositories and engineering builds.</p>
             <div class="hub-card" style="margin-bottom: 1rem;">
                 <h3>3D Ball Game</h3>
-                <p>3D game developed with WebGL and JavaScript physics.</p>
+                <p>Interactive 3D ball course engine built using Three.js with full collision detection and smooth procedural rendering.</p>
                 <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action">Inspect Code on GitHub ↗</a>
             </div>
         </div>
@@ -923,9 +921,13 @@
             document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
             document.getElementById('essays-list-view').style.display = 'block';
         }
+
+        // Initialize and resize 3D Game whenever the games tab opens
+        if (tabId === 'games') {
+            setTimeout(initGame, 50);
+        }
     }
 
-    // Open essay reader
     function openEssay(essayId) {
         document.getElementById('essays-list-view').style.display = 'none';
         document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
@@ -937,7 +939,6 @@
         }
     }
 
-    // Close essay reader
     function closeEssay(essayId) {
         const view = document.getElementById(essayId);
         if (view) view.style.display = 'none';
@@ -945,13 +946,239 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Reading Progress Indicator
+    // Dynamic Reading Progress
     window.addEventListener('scroll', () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         document.getElementById('progress-bar').style.width = `${progress}%`;
     });
+
+    // ==========================================
+    // EMBEDDED 3D BALL GAME ENGINE (THREE.JS)
+    // ==========================================
+    let scene, camera, renderer, ball, track;
+    let obstacles = [];
+    let gameActive = false;
+    let score = 0;
+    let ballSpeed = 0.55;
+    let ballVelocityY = 0;
+    let isJumping = false;
+    const gravity = -0.015;
+    const keys = {};
+
+    function initGame() {
+        const wrapper = document.getElementById('game-wrapper');
+        const canvas = document.getElementById('game-canvas');
+
+        if (renderer) {
+            // Already initialized; just update viewport size
+            const width = wrapper.clientWidth;
+            const height = wrapper.clientHeight;
+            renderer.setSize(width, height);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            return;
+        }
+
+        const width = wrapper.clientWidth;
+        const height = wrapper.clientHeight;
+
+        // Scene & Camera
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0f0b08);
+        scene.fog = new THREE.Fog(0x0f0b08, 20, 95);
+
+        camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+        
+        // Renderer
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        renderer.setSize(width, height);
+        renderer.shadowMap.enabled = true;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffecd1, 0.8);
+        dirLight.position.set(15, 30, 20);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
+
+        // Ground Track
+        const trackGeo = new THREE.BoxGeometry(10, 1, 300);
+        const trackMat = new THREE.MeshStandardMaterial({ color: 0x241d1a, roughness: 0.6 });
+        track = new THREE.Mesh(trackGeo, trackMat);
+        track.position.set(0, -0.5, -130);
+        track.receiveShadow = true;
+        scene.add(track);
+
+        // Track Side Rails (Gold accents)
+        const railMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.8, roughness: 0.2 });
+        const leftRail = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.6, 300), railMat);
+        leftRail.position.set(-5, 0.1, -130);
+        scene.add(leftRail);
+
+        const rightRail = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.6, 300), railMat);
+        rightRail.position.set(5, 0.1, -130);
+        scene.add(rightRail);
+
+        // Player Ball
+        const ballGeo = new THREE.SphereGeometry(0.7, 32, 32);
+        const ballMat = new THREE.MeshStandardMaterial({ 
+            color: 0xca8a04, 
+            roughness: 0.2, 
+            metalness: 0.7,
+            emissive: 0x3d050b,
+            emissiveIntensity: 0.2
+        });
+        ball = new THREE.Mesh(ballGeo, ballMat);
+        ball.position.set(0, 0.7, 0);
+        ball.castShadow = true;
+        scene.add(ball);
+
+        // Spawn Initial Obstacles
+        spawnObstacles();
+
+        // Keyboard listeners
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (e.code === 'Space' && !isJumping && gameActive) {
+                ballVelocityY = 0.35;
+                isJumping = true;
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+
+        // Window resize handler
+        window.addEventListener('resize', () => {
+            if (!renderer || document.getElementById('games').style.display === 'none') return;
+            const w = wrapper.clientWidth;
+            const h = wrapper.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+
+        gameActive = true;
+        animate();
+    }
+
+    function spawnObstacles() {
+        // Clear any old obstacles
+        obstacles.forEach(obs => scene.remove(obs));
+        obstacles = [];
+
+        const obsGeo = new THREE.BoxGeometry(1.4, 1.2, 1.4);
+        const obsMat = new THREE.MeshStandardMaterial({ color: 0xad1829, roughness: 0.4 });
+
+        for (let z = -20; z > -250; z -= 14) {
+            const obs = new THREE.Mesh(obsGeo, obsMat);
+            // Random horizontal position on the track: -3.5, 0, or 3.5
+            const lanes = [-3.2, 0, 3.2];
+            const lane = lanes[Math.floor(Math.random() * lanes.length)];
+            obs.position.set(lane, 0.6, z);
+            obs.castShadow = true;
+            scene.add(obs);
+            obstacles.push(obs);
+        }
+    }
+
+    function resetGame() {
+        document.getElementById('game-over-screen').style.display = 'none';
+        ball.position.set(0, 0.7, 0);
+        ballVelocityY = 0;
+        isJumping = false;
+        score = 0;
+        ballSpeed = 0.55;
+        document.getElementById('game-score').innerText = '0';
+        spawnObstacles();
+        gameActive = true;
+    }
+
+    function gameOver() {
+        gameActive = false;
+        document.getElementById('game-over-screen').style.display = 'block';
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        if (!gameActive) {
+            renderer.render(scene, camera);
+            return;
+        }
+
+        // Forward motion
+        ball.position.z -= ballSpeed;
+        ball.rotation.x -= ballSpeed * 0.9;
+
+        // Steering
+        if (keys['KeyA'] || keys['ArrowLeft']) {
+            ball.position.x -= 0.16;
+            ball.rotation.z += 0.1;
+        }
+        if (keys['KeyD'] || keys['ArrowRight']) {
+            ball.position.x += 0.16;
+            ball.rotation.z -= 0.1;
+        }
+
+        // Jumping & gravity physics
+        if (isJumping) {
+            ball.position.y += ballVelocityY;
+            ballVelocityY += gravity;
+            if (ball.position.y <= 0.7) {
+                ball.position.y = 0.7;
+                isJumping = false;
+                ballVelocityY = 0;
+            }
+        }
+
+        // Fall off left/right edges
+        if (Math.abs(ball.position.x) > 5.2) {
+            ball.position.y += gravity * 2.5;
+            if (ball.position.y < -10) {
+                gameOver();
+            }
+        }
+
+        // Collision detection with obstacles
+        obstacles.forEach(obs => {
+            const dx = Math.abs(ball.position.x - obs.position.x);
+            const dz = Math.abs(ball.position.z - obs.position.z);
+            const dy = Math.abs(ball.position.y - obs.position.y);
+
+            if (dx < 1.0 && dz < 1.0 && dy < 0.9) {
+                gameOver();
+            }
+
+            // Loop obstacles forward to create infinite terrain
+            if (obs.position.z > ball.position.z + 10) {
+                obs.position.z -= 230;
+                const lanes = [-3.2, 0, 3.2];
+                obs.position.x = lanes[Math.floor(Math.random() * lanes.length)];
+            }
+        });
+
+        // Loop the ground plane forward
+        if (ball.position.z < track.position.z - 50) {
+            track.position.z -= 100;
+        }
+
+        // Camera follow
+        camera.position.x = ball.position.x * 0.4;
+        camera.position.y = ball.position.y + 4.5;
+        camera.position.z = ball.position.z + 8.5;
+        camera.lookAt(ball.position.x * 0.4, ball.position.y + 0.5, ball.position.z - 10);
+
+        // Update distance score
+        score = Math.floor(Math.abs(ball.position.z));
+        document.getElementById('game-score').innerText = score;
+
+        renderer.render(scene, camera);
+    }
 </script>
 
 </body>
