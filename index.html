@@ -16,7 +16,7 @@
             --gold-primary: #eab308;
             --gold-deep: #ca8a04;
             --gold-gradient: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%);
-            --charcoal: #1e1b18;
+            --charcoal: #111827;
             --charcoal-soft: #2b2724;
             --cream: #fbf9f4;
             --cream-alt: #f3efe6;
@@ -85,19 +85,22 @@
         }
 
         .brand-crest {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             background: var(--gold-gradient);
-            border-radius: 8px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--crimson-dark);
-            font-family: var(--font-display);
-            font-weight: 900;
-            font-size: 1.4rem;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            border: 2px solid #ffffff;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .brand-crest svg {
+            width: 100%;
+            height: 100%;
         }
 
         .brand-title {
@@ -205,14 +208,13 @@
             overflow: hidden;
         }
 
-        .hero-banner::after {
-            content: "⚜";
+        .hero-banner .hero-mascot-bg {
             position: absolute;
-            right: 2rem;
-            bottom: -1rem;
-            font-size: 10rem;
-            opacity: 0.08;
-            color: var(--gold-primary);
+            right: 1.5rem;
+            bottom: -2rem;
+            width: 220px;
+            height: 220px;
+            opacity: 0.12;
             pointer-events: none;
         }
 
@@ -246,37 +248,6 @@
             max-width: 650px;
             font-size: 1.1rem;
             margin-bottom: 1.75rem;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 3rem;
-        }
-
-        .stat-card {
-            background: #ffffff;
-            border: 1px solid var(--border-crimson);
-            border-bottom: 4px solid var(--crimson-primary);
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .stat-num {
-            font-family: var(--font-display);
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--crimson-primary);
-        }
-
-        .stat-label {
-            color: #64748b;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 600;
         }
 
         .hub-grid {
@@ -399,10 +370,12 @@
             border: 1px solid var(--border-crimson);
         }
 
+        /* High Legibility Essay Titles (Charcoal/Black instead of red) */
         .essay-card h3 {
             font-family: var(--font-display);
             font-size: 1.45rem;
-            color: var(--crimson-dark);
+            color: #111827;
+            font-weight: 700;
             margin-bottom: 0.6rem;
             line-height: 1.35;
         }
@@ -456,7 +429,8 @@
         .essay-header h1 {
             font-family: var(--font-display);
             font-size: 2.35rem;
-            color: var(--crimson-dark);
+            color: #111827;
+            font-weight: 700;
             line-height: 1.25;
             margin-bottom: 0.75rem;
         }
@@ -496,7 +470,7 @@
         /* Games Tab Showcase */
         .showcase-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: 1fr;
             gap: 2rem;
         }
 
@@ -513,39 +487,34 @@
         .game-screen {
             background: #110e0c;
             border-bottom: 3px solid var(--gold-primary);
-            padding: 1.5rem;
+            padding: 2.5rem 1.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 220px;
+            min-height: 280px;
             color: #ffffff;
             text-align: center;
+            position: relative;
         }
 
-        .interactive-box {
-            background: #221c19;
-            border: 1px solid var(--gold-deep);
-            border-radius: 8px;
-            padding: 1rem;
-            width: 100%;
-            margin-top: 0.75rem;
+        .game-preview-sphere {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04, #630c16);
+            box-shadow: 0 0 25px rgba(234, 179, 8, 0.6);
+            margin-bottom: 1.25rem;
+            animation: floatBall 3s ease-in-out infinite alternate;
         }
 
-        .clicker-btn {
-            background: var(--gold-gradient);
-            border: none;
-            color: var(--crimson-dark);
-            font-weight: 700;
-            padding: 0.5rem 1.2rem;
-            border-radius: 4px;
-            cursor: pointer;
-            margin-top: 0.5rem;
+        @keyframes floatBall {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
         }
 
         .showcase-details {
-            padding: 1.5rem;
-            flex: 1;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -553,15 +522,15 @@
 
         .showcase-details h3 {
             font-family: var(--font-display);
-            font-size: 1.3rem;
-            color: var(--crimson-dark);
+            font-size: 1.5rem;
+            color: #111827;
             margin-bottom: 0.5rem;
         }
 
         .showcase-details p {
             color: #554e47;
-            font-size: 0.95rem;
-            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         /* Music Tab Showcase */
@@ -601,7 +570,7 @@
         .music-details h4 {
             font-family: var(--font-display);
             font-size: 1.1rem;
-            color: var(--crimson-dark);
+            color: #111827;
         }
 
         .music-details span {
@@ -643,11 +612,24 @@
 
 <div id="progress-bar"></div>
 
-<!-- Static Header: Will scroll away with the page -->
 <header>
     <div class="nav-container">
         <a href="#" class="brand-box" onclick="switchTab('home')">
-            <div class="brand-crest">⚜</div>
+            <div class="brand-crest" title="Bean Mascot">
+                <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="60" rx="35" ry="50" fill="#a0522d" stroke="#5a2d0c" stroke-width="3"/>
+                    <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                    <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                    <path d="M 37 38 Q 44 32 47 40 Q 42 45 37 38 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                    <circle cx="43" cy="38" r="2.5" fill="#1e1b18"/>
+                    <path d="M 55 36 Q 62 30 65 38 Q 60 43 55 36 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                    <circle cx="61" cy="36" r="2.5" fill="#1e1b18"/>
+                    <path d="M 49 48 L 51 52 L 47 53" fill="none" stroke="#1e1b18" stroke-width="1.5"/>
+                    <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#d97706" stroke="#1e1b18" stroke-width="1.5"/>
+                    <path d="M 42 108 C 38 115 32 118 42 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                    <path d="M 58 108 C 62 115 68 118 58 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                </svg>
+            </div>
             <div class="brand-title">Atelier <span>Veritas</span></div>
         </a>
         <nav>
@@ -662,34 +644,21 @@
 </header>
 
 <main>
-    <!-- HOME TAB -->
     <div id="home" class="tab-content active">
         <div class="hero-banner">
-            <span class="hero-badge">Curated Archive</span>
+            <svg class="hero-mascot-bg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="35" ry="50" fill="#ffffff"/>
+                <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#ffffff" stroke-width="4"/>
+                <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#ffffff" stroke-width="4"/>
+                <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#ffffff"/>
+            </svg>
+
+            <span class="hero-badge">Personal Portfolio</span>
             <h1>Inquiry, Code & <span>Sound</span></h1>
             <p>A repository of long-form philosophical essays, interactive game projects, original audio compositions, and analytical frameworks.</p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <button class="btn-action" onclick="switchTab('essays')">Explore Essays →</button>
                 <button class="btn-action" style="background: rgba(255,255,255,0.15); border: 1px solid var(--gold-primary);" onclick="switchTab('games')">Play Games 🎮</button>
-            </div>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-num">2</div>
-                <div class="stat-label">Published Essays</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-num">100%</div>
-                <div class="stat-label">Independent Research</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-num">2</div>
-                <div class="stat-label">Audio Tracks</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-num">2</div>
-                <div class="stat-label">Live Games</div>
             </div>
         </div>
 
@@ -712,7 +681,7 @@
                 <div>
                     <div class="hub-icon">🎮</div>
                     <h3>Interactive Games</h3>
-                    <p>Browser games, game jam submissions, interactive experiments, and playable mechanics directly in your browser.</p>
+                    <p>3D physics projects, game experiments, and playable mechanics built directly for the browser.</p>
                 </div>
                 <button class="btn-action" onclick="switchTab('games')">Launch Games →</button>
             </div>
@@ -721,7 +690,7 @@
                 <div>
                     <div class="hub-icon">🎧</div>
                     <h3>Audio & Music</h3>
-                    <p>Original instrumental scores, ambient soundtracks, modular synthesizer experiments, and downloadable tracks.</p>
+                    <p>Original instrumental scores, ambient soundtracks, modular synthesizer experiments, and audio files.</p>
                 </div>
                 <button class="btn-action" onclick="switchTab('music')">Listen to Audio →</button>
             </div>
@@ -730,14 +699,13 @@
                 <div>
                     <div class="hub-icon">⚙</div>
                     <h3>Technical Projects</h3>
-                    <p>Software utilities, algorithms, web development experiments, and documentation on digital builds.</p>
+                    <p>Software utilities, algorithms, web development experiments, and repository documentation.</p>
                 </div>
                 <button class="btn-action" onclick="switchTab('projects')">View Projects →</button>
             </div>
         </div>
     </div>
 
-    <!-- ESSAYS TAB -->
     <div id="essays" class="tab-content">
         <div id="essays-list-view">
             <div class="page-banner">
@@ -768,7 +736,6 @@
             </ul>
         </div>
 
-        <!-- Reader: Anatta -->
         <div id="essay-anatta" class="essay-view">
             <div class="back-nav">
                 <button class="back-btn" onclick="closeEssay('essay-anatta')">← Return to Essay List</button>
@@ -795,7 +762,6 @@
             </article>
         </div>
 
-        <!-- Reader: Identity -->
         <div id="essay-identity" class="essay-view">
             <div class="back-nav">
                 <button class="back-btn" onclick="closeEssay('essay-identity')">← Return to Essay List</button>
@@ -810,10 +776,10 @@
                     </div>
                 </header>
                 <div class="reader-body">
-                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In  the following essay, I shall try to prove this point.</p>
+                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
                     <p>Firstly, if every single person throughout the world were identical - they have the same body and emotional tendencies - I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
                     <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
-                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities. </p>
+                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
                     <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
                     <p>Additionally, we adopt roles given to use. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
                     <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies(University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful - they are just an extremely complicated melange of primordial instincts. Moreover, thoughts are heavily influenced from our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
@@ -823,52 +789,42 @@
         </div>
     </div>
 
-    <!-- GAMES TAB -->
     <div id="games" class="tab-content">
         <div class="page-banner">
             <h1 class="page-title">Games & Interactive Media</h1>
-            <p class="page-subtitle">Publishing indie games, mechanics tests, and playable prototypes.</p>
+            <p class="page-subtitle">Publishing indie game builds, physics experiments, and playable 3D games.</p>
         </div>
 
         <div class="showcase-grid">
-            <!-- Game 1: Interactive Playable Demo -->
             <div class="showcase-card">
                 <div class="game-screen">
-                    <p style="font-family: var(--font-display); font-size: 1.1rem; color: var(--gold-light);">REACTOR CORE: CLICKER PROTOTYPE</p>
-                    <div class="interactive-box">
-                        <div style="font-size: 0.85rem; color: #a8a29e;">ENERGY STORED:</div>
-                        <div id="energy-counter" style="font-size: 1.8rem; font-weight: 700; color: var(--gold-primary); margin: 0.25rem 0;">0</div>
-                        <button class="clicker-btn" onclick="addEnergy()">Generate Energy +1</button>
-                    </div>
+                    <div class="game-preview-sphere"></div>
+                    <p style="font-family: var(--font-display); font-size: 1.4rem; color: var(--gold-light); font-weight: 700;">3D BALL GAME</p>
+                    <p style="font-size: 0.95rem; color: #fef08a; margin-top: 0.25rem;">Interactive 3D Physics Simulation & Gameplay</p>
                 </div>
                 <div class="showcase-details">
                     <div>
-                        <h3>Aether Core</h3>
-                        <p>A minimalist real-time resource-management incremental game built right in Javascript. Manage energy and upgrade your cooling conduits.</p>
+                        <div class="card-meta">
+                            <span class="tag-pill">3D / WebGL</span>
+                            <span>•</span>
+                            <span>GitHub Release</span>
+                        </div>
+                        <h3>3D Ball Game</h3>
+                        <p>A 3D ball simulation game incorporating custom physics, obstacle navigation, and interactive player control in a 3D environment.</p>
                     </div>
-                    <button class="btn-action" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">View Source Code</button>
-                </div>
-            </div>
-
-            <!-- Game 2: Placeholder for Full Game -->
-            <div class="showcase-card">
-                <div class="game-screen" style="background: radial-gradient(circle, #3d050b 0%, #150204 100%);">
-                    <span style="font-size: 3rem; margin-bottom: 0.5rem;">⚔️</span>
-                    <p style="font-family: var(--font-display); font-size: 1.2rem; color: var(--gold-light);">CHRONICLES OF ANATTA</p>
-                    <p style="font-size: 0.85rem; color: #fca5a5;">Turn-Based Narrative RPG (In Development)</p>
-                </div>
-                <div class="showcase-details">
-                    <div>
-                        <h3>Chronicles of Anatta</h3>
-                        <p>A narrative adventure where your character sheds attributes, ego, and physical attachments to navigate a world caught between dimensions.</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action">
+                            View on GitHub ↗
+                        </a>
+                        <a href="https://neutrinocoder.github.io/3dballgame/" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: rgba(138, 19, 33, 0.1); color: var(--crimson-primary); border: 1px solid var(--border-crimson);">
+                            Play Fullscreen 🎮
+                        </a>
                     </div>
-                    <button class="btn-action" style="background: #3f3f46; cursor: not-allowed;">Demo Coming Soon</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MUSIC TAB -->
     <div id="music" class="tab-content">
         <div class="page-banner">
             <h1 class="page-title">Music & Compositions</h1>
@@ -876,7 +832,6 @@
         </div>
 
         <div style="background: #ffffff; border: 1px solid var(--border-crimson); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow-soft);">
-            
             <div class="music-item">
                 <div class="music-info">
                     <div class="music-cover">🎹</div>
@@ -885,7 +840,6 @@
                         <span>Classical / Ambient Orchestral • 3:42</span>
                     </div>
                 </div>
-                <!-- Standard HTML5 audio player; replace the src with your mp3 file -->
                 <audio controls>
                     <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
@@ -909,25 +863,28 @@
             <div style="margin-top: 1.5rem; padding: 1.25rem; background: var(--cream-alt); border-radius: 8px; border: 1px solid var(--border-gold);">
                 <strong style="color: var(--crimson-dark);">How to publish more tracks:</strong>
                 <p style="font-size: 0.9rem; color: #554e47; margin-top: 0.25rem;">
-                    Place your `.mp3` files in an `audio/` folder next to this HTML file, then change the `<source src="...">` attribute to point directly to your file (e.g. `audio/my-song.mp3`).
+                    Place your <code>.mp3</code> files in an <code>audio/</code> folder next to this HTML file, then change the <code>&lt;source src="..."&gt;</code> attribute to point directly to your file (e.g. <code>audio/my-song.mp3</code>).
                 </p>
             </div>
         </div>
     </div>
 
-    <!-- PROJECTS TAB -->
     <div id="projects" class="tab-content">
         <div class="page-banner">
             <h1 class="page-title">Engineering & Code</h1>
             <p class="page-subtitle">Open source software, computational experiments, and tools.</p>
         </div>
         <div style="background: #ffffff; border: 1px solid var(--border-crimson); padding: 2.5rem; border-radius: 12px;">
-            <h3 style="font-family: var(--font-display); color: var(--crimson-dark); margin-bottom: 0.5rem;">Repository Index</h3>
-            <p style="color: #64748b;">Add your GitHub repositories or technical projects in this space.</p>
+            <h3 style="font-family: var(--font-display); color: #111827; margin-bottom: 0.5rem;">Repository Index</h3>
+            <p style="color: #64748b; margin-bottom: 1.5rem;">Selected software repositories and engineering builds.</p>
+            <div class="hub-card" style="margin-bottom: 1rem;">
+                <h3>3D Ball Game</h3>
+                <p>3D game developed with WebGL and JavaScript physics.</p>
+                <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action">Inspect Code on GitHub ↗</a>
+            </div>
         </div>
     </div>
 
-    <!-- ABOUT TAB -->
     <div id="about" class="tab-content">
         <div class="page-banner">
             <h1 class="page-title">About the Author</h1>
@@ -942,12 +899,12 @@
 </main>
 
 <footer>
-    <div style="font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; color: var(--gold-light);">ATELIER VERITAS</div>
+    <div style="font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; color: var(--gold-light);">Aadit Mukhopadhyay</div>
     <p>© 2026 • Crafted with pride, philosophy, and code.</p>
 </footer>
 
 <script>
-    // Tab switching
+    // Tab switching logic
     function switchTab(tabId) {
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -995,13 +952,6 @@
         const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         document.getElementById('progress-bar').style.width = `${progress}%`;
     });
-
-    // Simple Interactive Game Test
-    let energy = 0;
-    function addEnergy() {
-        energy += 1;
-        document.getElementById('energy-counter').innerText = energy;
-    }
 </script>
 
 </body>
