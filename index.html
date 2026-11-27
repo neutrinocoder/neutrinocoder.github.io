@@ -115,16 +115,18 @@
         .site-name:hover { color: #fff; }
 
         .monogram {
-            width: 34px;
-            height: 34px;
+            width: 40px;
+            height: 40px;
             border: 1px solid var(--brass);
             border-radius: 50%;
             display: grid;
             place-items: center;
-            font-size: 1.05rem;
-            color: var(--brass);
-            letter-spacing: 0;
+            background: linear-gradient(135deg, #f3dfa8 0%, var(--brass) 100%);
+            padding: 3px;
+            overflow: hidden;
         }
+
+        .monogram svg { width: 100%; height: 100%; }
 
         .site-nav { display: flex; gap: 0.25rem 1.75rem; flex-wrap: wrap; }
 
@@ -497,7 +499,19 @@
 
 <header class="site-header">
     <div class="wrap">
-        <a href="#" class="site-name"><span class="monogram" aria-hidden="true">A</span>Aadit Mukhopadhyay</a>
+        <a href="#" class="site-name"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="35" ry="50" fill="#a0522d" stroke="#5a2d0c" stroke-width="3"/>
+                <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 37 38 Q 44 32 47 40 Q 42 45 37 38 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                <circle cx="43" cy="38" r="2.5" fill="#1e1b18"/>
+                <path d="M 55 36 Q 62 30 65 38 Q 60 43 55 36 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                <circle cx="61" cy="36" r="2.5" fill="#1e1b18"/>
+                <path d="M 49 48 L 51 52 L 47 53" fill="none" stroke="#1e1b18" stroke-width="1.5"/>
+                <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#d97706" stroke="#1e1b18" stroke-width="1.5"/>
+                <path d="M 42 108 C 38 115 32 118 42 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 58 108 C 62 115 68 118 58 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+            </svg></span>Aadit Mukhopadhyay</a>
         <nav class="site-nav" aria-label="Main">
             <a href="#essays" data-page="essays">Essays</a>
             <a href="#games" data-page="games">Games</a>
@@ -761,7 +775,19 @@
 
 <footer class="band site-footer">
     <div class="wrap">
-        <a href="#" class="site-name"><span class="monogram" aria-hidden="true">A</span>Aadit Mukhopadhyay</a>
+        <a href="#" class="site-name"><span class="monogram" aria-hidden="true"><svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="60" rx="35" ry="50" fill="#a0522d" stroke="#5a2d0c" stroke-width="3"/>
+                <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 37 38 Q 44 32 47 40 Q 42 45 37 38 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                <circle cx="43" cy="38" r="2.5" fill="#1e1b18"/>
+                <path d="M 55 36 Q 62 30 65 38 Q 60 43 55 36 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
+                <circle cx="61" cy="36" r="2.5" fill="#1e1b18"/>
+                <path d="M 49 48 L 51 52 L 47 53" fill="none" stroke="#1e1b18" stroke-width="1.5"/>
+                <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#d97706" stroke="#1e1b18" stroke-width="1.5"/>
+                <path d="M 42 108 C 38 115 32 118 42 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+                <path d="M 58 108 C 62 115 68 118 58 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
+            </svg></span>Aadit Mukhopadhyay</a>
         <span>© 2026 &nbsp;·&nbsp; <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a></span>
     </div>
 </footer>
