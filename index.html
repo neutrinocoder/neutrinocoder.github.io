@@ -3,1341 +3,768 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creator Portfolio | Writing, Games & Audio</title>
+    <title>Aadit Mukhopadhyay | Essays, games and music</title>
+    <meta name="description" content="Aadit Mukhopadhyay writes essays on philosophy, builds games for the browser and makes music.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --crimson-dark: #630c16;
-            --crimson-primary: #8a1321;
-            --crimson-bright: #ad1829;
-            --gold-light: #fef08a;
-            --gold-primary: #eab308;
-            --gold-deep: #ca8a04;
-            --gold-gradient: linear-gradient(135deg, #fef08a 0%, #ca8a04 100%);
-            --charcoal: #111827;
-            --charcoal-soft: #2b2724;
-            --cream: #fbf9f4;
-            --cream-alt: #f3efe6;
-            --border-crimson: rgba(138, 19, 33, 0.18);
-            --border-gold: rgba(202, 138, 4, 0.35);
-            --shadow-soft: 0 10px 30px rgba(99, 12, 22, 0.07);
-            --shadow-bold: 0 15px 35px rgba(99, 12, 22, 0.16);
-            --font-display: 'Cinzel', serif;
-            --font-body: 'Plus Jakarta Sans', sans-serif;
-            --font-serif: 'Lora', Georgia, serif;
+            --paper: #f6f7f9;
+            --surface: #ffffff;
+            --ink: #161a23;
+            --slate: #596070;
+            --rule: #dde1e7;
+            --lapis: #2d3fa8;
+            --lapis-soft: #e8ebf8;
+            --font-ui: 'Schibsted Grotesk', system-ui, sans-serif;
+            --font-read: 'Newsreader', Georgia, serif;
+            --width: 960px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--cream);
-            color: var(--charcoal);
-            font-family: var(--font-body);
-            line-height: 1.65;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        /* Reading Progress Bar */
+        a { color: var(--lapis); text-underline-offset: 3px; }
+
+        :focus-visible {
+            outline: 2px solid var(--lapis);
+            outline-offset: 3px;
+            border-radius: 3px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Reading progress (essays only) */
         #progress-bar {
             position: fixed;
             top: 0;
             left: 0;
-            height: 4px;
-            width: 0%;
-            background: var(--gold-gradient);
-            z-index: 1000;
-            box-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
+            height: 3px;
+            width: 0;
+            background: var(--lapis);
+            z-index: 10;
         }
 
         /* Header */
-        header {
-            background: linear-gradient(180deg, var(--crimson-dark) 0%, var(--crimson-primary) 100%);
-            border-bottom: 3px solid var(--gold-primary);
-            box-shadow: 0 8px 24px rgba(99, 12, 22, 0.25);
-            position: static;
+        .site-header {
+            border-bottom: 1px solid var(--rule);
+            background: var(--paper);
         }
 
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1.25rem 2rem;
+        .site-header .wrap {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 1rem 2rem;
             flex-wrap: wrap;
-            gap: 1.25rem;
+            padding-top: 1.1rem;
+            padding-bottom: 1.1rem;
         }
 
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 0.9rem;
+        .site-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+            color: var(--ink);
             text-decoration: none;
         }
 
-        .brand-crest {
-            width: 44px;
-            height: 44px;
-            background: var(--gold-gradient);
-            border-radius: 50%;
+        .site-nav {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            border: 2px solid #ffffff;
-            overflow: hidden;
-            padding: 2px;
+            gap: 0.25rem 1.5rem;
+            flex-wrap: wrap;
         }
 
-        .brand-crest svg {
-            width: 100%;
-            height: 100%;
+        .site-nav a {
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
         }
 
-        .brand-title {
-            font-family: var(--font-display);
+        .site-nav a:hover { color: var(--ink); }
+
+        .site-nav a[aria-current="page"] {
+            color: var(--ink);
+            border-bottom-color: var(--lapis);
+        }
+
+        /* Pages */
+        main { flex: 1; padding: 3.5rem 0 5rem; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .page-head { margin-bottom: 2.5rem; max-width: 40rem; }
+
+        .page-head h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 0.6rem;
+        }
+
+        .page-head p { color: var(--slate); font-size: 1.1rem; }
+
+        h2.section-title {
             font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: 0.06em;
-            color: #ffffff;
-            text-transform: uppercase;
-        }
-
-        .brand-title span {
-            color: var(--gold-light);
-        }
-
-        nav {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(234, 179, 8, 0.2);
-            padding: 0.6rem 1.15rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            color: #fef08a;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .tab-btn:hover {
-            background: rgba(234, 179, 8, 0.2);
-            border-color: var(--gold-primary);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .tab-btn.active {
-            background: var(--gold-gradient);
-            color: var(--crimson-dark);
-            font-weight: 700;
-            border-color: var(--gold-light);
-            box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
-        }
-
-        /* Main Content */
-        main {
-            max-width: 1100px;
-            margin: 2.5rem auto 4rem;
-            padding: 0 1.5rem;
-            width: 100%;
-            flex: 1;
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.25s ease-out;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .page-banner {
-            border-left: 5px solid var(--crimson-primary);
-            padding-left: 1.25rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .page-title {
-            font-family: var(--font-display);
-            font-size: 2.25rem;
-            color: var(--crimson-dark);
             letter-spacing: -0.01em;
-            text-transform: uppercase;
+            margin: 0 0 1rem;
         }
 
-        .page-subtitle {
-            color: #6b5e51;
-            font-size: 1.05rem;
-            margin-top: 0.3rem;
-            font-weight: 500;
-        }
+        /* Home */
+        .intro { margin-bottom: 4.5rem; }
 
-        /* Home Dashboard */
-        .hero-banner {
-            background: linear-gradient(135deg, var(--crimson-dark) 0%, #4a0810 100%);
-            border: 2px solid var(--gold-primary);
-            border-radius: 12px;
-            padding: 3rem 2.5rem;
-            color: #ffffff;
-            margin-bottom: 2.5rem;
-            box-shadow: var(--shadow-bold);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-banner .hero-mascot-bg {
-            position: absolute;
-            right: 1.5rem;
-            bottom: -2rem;
-            width: 220px;
-            height: 220px;
-            opacity: 0.12;
-            pointer-events: none;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(234, 179, 8, 0.2);
-            color: var(--gold-light);
-            border: 1px solid var(--gold-primary);
-            padding: 0.25rem 0.75rem;
-            border-radius: 99px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 1rem;
-        }
-
-        .hero-banner h1 {
-            font-family: var(--font-display);
-            font-size: 2.5rem;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-        }
-
-        .hero-banner h1 span {
-            color: var(--gold-primary);
-        }
-
-        .hero-banner p {
-            color: #fce7f3;
-            max-width: 650px;
-            font-size: 1.1rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .hub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .hub-card {
-            background: #ffffff;
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.25s ease;
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .hub-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--crimson-primary);
-            box-shadow: var(--shadow-bold);
-        }
-
-        .hub-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 8px;
-            background: rgba(138, 19, 33, 0.1);
-            color: var(--crimson-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.25rem;
-            border: 1px solid var(--border-crimson);
-        }
-
-        .hub-card h3 {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            color: var(--crimson-dark);
-            margin-bottom: 0.6rem;
-        }
-
-        .hub-card p {
-            color: #554e47;
-            font-size: 0.95rem;
+        .intro h1 {
+            font-size: clamp(2.75rem, 8.5vw, 5.75rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 0.95;
             margin-bottom: 1.5rem;
-            flex: 1;
         }
 
-        .btn-action {
+        .intro p {
+            font-family: var(--font-read);
+            font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+            line-height: 1.45;
+            color: #303645;
+            max-width: 34rem;
+            margin-bottom: 2rem;
+        }
+
+        .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+        .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: var(--crimson-primary);
-            color: #ffffff;
-            border: none;
-            padding: 0.65rem 1.25rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
+            justify-content: center;
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
             font-weight: 600;
-            cursor: pointer;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: #fff;
             text-decoration: none;
-            transition: all 0.2s;
-            align-self: flex-start;
-        }
-
-        .btn-action:hover {
-            background: var(--crimson-bright);
-            box-shadow: 0 4px 12px rgba(173, 24, 41, 0.3);
-        }
-
-        /* Essays Tab */
-        .essay-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .essay-card {
-            background: #ffffff;
-            border: 1px solid var(--border-crimson);
-            border-left: 6px solid var(--crimson-primary);
-            border-radius: 10px;
-            padding: 2rem;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: var(--shadow-soft);
+            transition: background-color 0.15s, color 0.15s;
         }
 
-        .essay-card:hover {
-            border-left-color: var(--gold-primary);
-            transform: translateX(4px);
-            box-shadow: var(--shadow-bold);
+        .btn:hover { background: #2b3140; }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--ink);
+            border-color: #b9bfca;
         }
 
-        .card-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--gold-deep);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+        .btn.secondary:hover { background: var(--surface); border-color: var(--ink); }
+
+        .btn.small { font-size: 0.875rem; padding: 0.45rem 0.9rem; }
+
+        /* Work index (home) */
+        .work-list { list-style: none; border-top: 1px solid var(--rule); }
+
+        .work-list li { border-bottom: 1px solid var(--rule); }
+
+        .work-row {
+            display: grid;
+            grid-template-columns: 6rem 1fr;
+            gap: 0.25rem 1.5rem;
+            padding: 1.25rem 0.75rem;
+            margin: 0 -0.75rem;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 8px;
         }
 
-        .tag-pill {
-            background: rgba(138, 19, 33, 0.08);
-            color: var(--crimson-primary);
-            padding: 0.2rem 0.65rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            border: 1px solid var(--border-crimson);
+        .work-row:hover { background: var(--surface); }
+        .work-row:hover .work-title { color: var(--lapis); }
+
+        .work-kind {
+            color: var(--slate);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-top: 0.2rem;
         }
 
-        .essay-card h3 {
-            font-family: var(--font-display);
-            font-size: 1.45rem;
-            color: #111827;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
+        .work-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
             line-height: 1.35;
         }
 
-        .essay-card p {
-            color: #4b453f;
-            font-size: 1rem;
+        .work-desc {
+            grid-column: 2;
+            color: var(--slate);
+            max-width: 40rem;
         }
 
-        /* Essay Reader */
-        .essay-view {
-            display: none;
-            max-width: 820px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 3.5rem 3rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-crimson);
-            box-shadow: var(--shadow-bold);
+        /* Essay list */
+        .essay-list { list-style: none; border-top: 1px solid var(--rule); }
+        .essay-list li { border-bottom: 1px solid var(--rule); }
+
+        .essay-link {
+            display: block;
+            padding: 1.75rem 0.75rem;
+            margin: 0 -0.75rem;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 8px;
         }
 
-        .back-nav {
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #f0eae1;
-            padding-bottom: 1rem;
-        }
+        .essay-link:hover { background: var(--surface); }
+        .essay-link:hover h3 { color: var(--lapis); }
 
-        .back-btn {
-            background: var(--cream-alt);
-            border: 1px solid var(--border-crimson);
-            color: var(--crimson-primary);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .back-btn:hover {
-            background: var(--crimson-primary);
-            color: #ffffff;
-        }
-
-        .essay-header {
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.75rem;
-            border-bottom: 2px solid var(--gold-primary);
-        }
-
-        .essay-header h1 {
-            font-family: var(--font-display);
-            font-size: 2.35rem;
-            color: #111827;
-            font-weight: 700;
+        .essay-link h3 {
+            font-family: var(--font-read);
+            font-size: 1.6rem;
+            font-weight: 500;
             line-height: 1.25;
-            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            max-width: 42rem;
         }
 
-        .reader-meta {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 0.9rem;
-            color: #786f66;
-            font-weight: 600;
+        .essay-link p { color: var(--slate); max-width: 42rem; }
+
+        .meta { color: var(--slate); font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        /* Essay reader */
+        .reader { max-width: 42rem; }
+
+        .back-link {
+            display: inline-block;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .back-link:hover { color: var(--ink); }
+
+        .reader h1 {
+            font-family: var(--font-read);
+            font-size: clamp(2rem, 4.5vw, 2.75rem);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+            margin-bottom: 1rem;
+        }
+
+        .reader .meta {
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--rule);
         }
 
         .reader-body {
-            font-family: var(--font-serif);
+            font-family: var(--font-read);
             font-size: 1.25rem;
-            line-height: 1.9;
-            color: #2b2520;
+            line-height: 1.75;
+            color: #232836;
         }
 
-        .reader-body p {
-            margin-bottom: 1.8rem;
-            text-align: justify;
+        .reader-body p + p { margin-top: 1.4rem; }
+
+        .reader-end {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--rule);
         }
 
-        .reader-body p:first-of-type::first-letter {
-            font-size: 3.8rem;
-            float: left;
-            line-height: 0.8;
-            margin-right: 0.75rem;
-            margin-top: 0.1rem;
-            font-family: var(--font-display);
-            color: var(--crimson-primary);
-            font-weight: 900;
-        }
-
-        /* Scalable Games Iframe Player Container */
-        .game-viewport-card {
-            background: #ffffff;
-            border: 1px solid var(--border-gold);
+        /* Games */
+        .player {
+            display: none;
+            background: var(--ink);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: var(--shadow-bold);
             margin-bottom: 3rem;
         }
 
-        .game-viewport-header {
-            background: var(--charcoal);
-            padding: 0.85rem 1.5rem;
+        .player.active { display: block; }
+
+        .player-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid var(--gold-primary);
+            gap: 1rem;
+            padding: 0.7rem 0.9rem 0.7rem 1.25rem;
+            color: #fff;
         }
 
-        .game-status {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            color: var(--gold-light);
-            font-family: var(--font-display);
-            font-size: 0.95rem;
-            font-weight: 600;
+        .player-bar strong { font-weight: 600; }
+
+        .player-bar .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .player-bar .btn {
+            background: transparent;
+            border-color: #4a5163;
+            color: #fff;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
-        }
+        .player-bar .btn:hover { background: #2b3140; }
 
-        .game-stage {
+        .player-stage {
             position: relative;
             width: 100%;
-            height: 520px;
-            background: #09090b;
+            aspect-ratio: 16 / 9;
+            max-height: 75vh;
+            background: #000;
         }
 
-        #active-game-frame {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: none;
-        }
-
-        .game-stage-idle {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            color: #ffffff;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .idle-icon {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-        }
-
-        /* Game Catalog Grid */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .game-browser-card {
-            background: #ffffff;
-            border: 1px solid var(--border-crimson);
-            border-top: 4px solid var(--crimson-primary);
-            border-radius: 10px;
-            padding: 1.75rem;
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.2s;
-        }
-
-        .game-browser-card:hover {
-            transform: translateY(-3px);
-            border-top-color: var(--gold-primary);
-            box-shadow: var(--shadow-bold);
-        }
-
-        .game-browser-card h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            color: #111827;
-            margin-bottom: 0.5rem;
-        }
-
-        .game-browser-card p {
-            color: #554e47;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            flex: 1;
-        }
-
-        /* Music Tab & YouTube Manager */
-        .music-add-card {
-            background: #ffffff;
-            border: 1px solid var(--border-crimson);
-            border-radius: 12px;
-            padding: 1.75rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .music-add-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .music-add-header h3 {
-            font-family: var(--font-display);
-            font-size: 1.25rem;
-            color: var(--crimson-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .music-form-grid {
-            display: grid;
-            grid-template-columns: 2fr 1.5fr 1.5fr auto;
-            gap: 0.75rem;
-            align-items: end;
-        }
-
-        @media (max-width: 860px) {
-            .music-form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .music-form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .music-form-group label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #4b5563;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .music-input {
-            width: 100%;
-            padding: 0.65rem 0.85rem;
-            border: 1px solid var(--border-crimson);
-            border-radius: 6px;
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            background: var(--cream);
-            color: var(--charcoal);
-            transition: all 0.2s ease;
-        }
-
-        .music-input:focus {
-            outline: none;
-            border-color: var(--crimson-bright);
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(173, 24, 41, 0.12);
-        }
-
-        .music-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .music-card {
-            background: #ffffff;
-            border: 1px solid var(--border-crimson);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .music-card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-bold);
-        }
-
-        .music-player-container {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%; /* 16:9 Aspect Ratio */
-            background: #000000;
-        }
-
-        .music-player-container iframe {
+        .player-stage iframe {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             border: 0;
         }
 
-        .music-card-body {
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-        }
+        .game-list { list-style: none; display: grid; gap: 1.25rem; }
 
-        .music-card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .music-card-title {
-            font-family: var(--font-display);
-            font-size: 1.15rem;
-            color: var(--charcoal);
-            margin-bottom: 0.35rem;
-            line-height: 1.35;
-        }
-
-        .music-card-desc {
-            font-size: 0.88rem;
-            color: #64748b;
-            margin-bottom: 1rem;
-            flex: 1;
-        }
-
-        .music-card-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid rgba(0,0,0,0.06);
-            padding-top: 0.75rem;
-            margin-top: 0.5rem;
-        }
-
-        .music-remove-btn {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: color 0.15s;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-        }
-
-        .music-remove-btn:hover {
-            color: #dc2626;
-            background: rgba(220, 38, 38, 0.08);
-        }
-
-        .music-empty-state {
-            text-align: center;
-            padding: 3.5rem 1.5rem;
-            background: #ffffff;
-            border: 1px dashed var(--border-crimson);
+        .game {
+            background: var(--surface);
+            border: 1px solid var(--rule);
             border-radius: 12px;
-            color: #64748b;
+            padding: 1.75rem;
         }
+
+        .game.featured { padding: 2.25rem; }
+
+        .game h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .game.featured h3 { font-size: 2rem; }
+
+        .game .built-with { color: var(--slate); font-size: 0.9rem; margin-bottom: 1rem; }
+
+        .game p.desc { max-width: 40rem; margin-bottom: 1.5rem; color: #303645; }
+
+        /* Code */
+        .repo-list { list-style: none; border-top: 1px solid var(--rule); }
+
+        .repo-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem 2rem;
+            flex-wrap: wrap;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .repo-list h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .repo-list p { color: var(--slate); max-width: 38rem; }
+        .repo-list a { font-weight: 600; white-space: nowrap; }
+
+        /* Music */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .track {
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .track .embed { position: relative; aspect-ratio: 16 / 9; background: #000; }
+        .track iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .track .body { padding: 1rem 1.25rem 1.25rem; }
+        .track h3 { font-size: 1.05rem; font-weight: 600; }
+        .track p { color: var(--slate); font-size: 0.9rem; }
+
+        /* About */
+        .about-body {
+            font-family: var(--font-read);
+            font-size: 1.3rem;
+            line-height: 1.6;
+            max-width: 38rem;
+        }
+
+        .about-body p + p { margin-top: 1.25rem; }
 
         /* Footer */
-        footer {
-            background: var(--charcoal);
-            border-top: 4px solid var(--gold-primary);
-            color: #fef08a;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            font-size: 0.9rem;
+        .site-footer { border-top: 1px solid var(--rule); color: var(--slate); font-size: 0.9rem; }
+
+        .site-footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-top: 1.75rem;
+            padding-bottom: 2rem;
         }
 
-        footer p {
-            color: #d1c7bd;
-            margin-top: 0.5rem;
+        .site-footer a { color: var(--slate); }
+        .site-footer a:hover { color: var(--ink); }
+
+        @media (max-width: 640px) {
+            main { padding-top: 2.5rem; }
+            .work-row { grid-template-columns: 1fr; }
+            .work-desc { grid-column: 1; }
+            .work-kind { padding-top: 0; }
+            .game, .game.featured { padding: 1.5rem; }
+            .game.featured h3 { font-size: 1.6rem; }
+            .reader-body { font-size: 1.15rem; }
+            .player-stage { aspect-ratio: 4 / 5; }
         }
 
-        @media (max-width: 768px) {
-            .essay-view { padding: 2rem 1.5rem; }
-            .essay-header h1 { font-size: 1.85rem; }
-            .reader-body { font-size: 1.1rem; }
-            .hero-banner h1 { font-size: 1.85rem; }
-            nav { width: 100%; justify-content: flex-start; overflow-x: auto; }
-            .game-stage { height: 380px; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-<div id="progress-bar"></div>
+<div id="progress-bar" aria-hidden="true"></div>
 
-<header>
-    <div class="nav-container">
-        <a href="#" class="brand-box" onclick="switchTab('home')">
-            <div class="brand-crest" title="Bean Mascot">
-                <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="50" cy="60" rx="35" ry="50" fill="#a0522d" stroke="#5a2d0c" stroke-width="3"/>
-                    <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
-                    <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
-                    <path d="M 37 38 Q 44 32 47 40 Q 42 45 37 38 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
-                    <circle cx="43" cy="38" r="2.5" fill="#1e1b18"/>
-                    <path d="M 55 36 Q 62 30 65 38 Q 60 43 55 36 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="1.5"/>
-                    <circle cx="61" cy="36" r="2.5" fill="#1e1b18"/>
-                    <path d="M 49 48 L 51 52 L 47 53" fill="none" stroke="#1e1b18" stroke-width="1.5"/>
-                    <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#d97706" stroke="#1e1b18" stroke-width="1.5"/>
-                    <path d="M 42 108 C 38 115 32 118 42 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
-                    <path d="M 58 108 C 62 115 68 118 58 118" fill="none" stroke="#5a2d0c" stroke-width="2.5"/>
-                </svg>
-            </div>
-            <div class="brand-title">Atelier <span>Veritas</span></div>
-        </a>
-        <nav>
-            <button class="tab-btn active" onclick="switchTab('home')">Home</button>
-            <button class="tab-btn" onclick="switchTab('essays')">Essays</button>
-            <button class="tab-btn" onclick="switchTab('games')">Games</button>
-            <button class="tab-btn" onclick="switchTab('music')">Music</button>
-            <button class="tab-btn" onclick="switchTab('projects')">Projects</button>
-            <button class="tab-btn" onclick="switchTab('about')">About</button>
+<header class="site-header">
+    <div class="wrap">
+        <a href="#" class="site-name">Aadit Mukhopadhyay</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="#essays" data-page="essays">Essays</a>
+            <a href="#games" data-page="games">Games</a>
+            <a href="#music" data-page="music" id="nav-music" hidden>Music</a>
+            <a href="#code" data-page="code">Code</a>
+            <a href="#about" data-page="about">About</a>
         </nav>
     </div>
 </header>
 
 <main>
-    <div id="home" class="tab-content active">
-        <div class="hero-banner">
-            <svg class="hero-mascot-bg" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="50" cy="60" rx="35" ry="50" fill="#ffffff"/>
-                <path d="M 20 45 C 5 40 0 65 12 75 C 5 80 15 90 22 75" fill="none" stroke="#ffffff" stroke-width="4"/>
-                <path d="M 80 45 C 95 40 100 65 88 75 C 95 80 85 90 78 75" fill="none" stroke="#ffffff" stroke-width="4"/>
-                <path d="M 38 64 Q 50 60 62 62 Q 52 72 38 64 Z" fill="#ffffff"/>
-            </svg>
+    <div class="wrap">
 
-            <span class="hero-badge">Personal Portfolio</span>
-            <h1>Inquiry, Code & <span>Sound</span></h1>
-            <p>A repository of long-form philosophical essays, interactive games, original audio compositions, and analytical frameworks.</p>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <button class="btn-action" onclick="switchTab('essays')">Explore Essays →</button>
-                <button class="btn-action" style="background: rgba(255,255,255,0.15); border: 1px solid var(--gold-primary);" onclick="switchTab('games')">Launch Game Player 🎮</button>
-            </div>
-        </div>
-
-        <div class="page-banner">
-            <h2 class="page-title">Directory Access</h2>
-            <p class="page-subtitle">Jump directly into any section of the platform.</p>
-        </div>
-
-        <div class="hub-grid">
-            <div class="hub-card">
-                <div>
-                    <div class="hub-icon">📜</div>
-                    <h3>Essays & Treatise</h3>
-                    <p>Critical explorations on consciousness, non-self (anatta), identity construction, and the mechanics of perception.</p>
+        <!-- Home -->
+        <section id="page-home" class="page active">
+            <div class="intro">
+                <h1>Aadit<br>Mukhopadhyay</h1>
+                <p>I write essays about philosophy and the self, build games that run in the browser, and make music.</p>
+                <div class="actions">
+                    <a class="btn" href="#games">Play Angel Ascent</a>
+                    <a class="btn secondary" href="#essays">Read the essays</a>
                 </div>
-                <button class="btn-action" onclick="switchTab('essays')">Read Collection →</button>
             </div>
 
-            <div class="hub-card">
-                <div>
-                    <div class="hub-icon">🎮</div>
-                    <h3>Interactive Games</h3>
-                    <p>Play 3D physics experiments, web games, and submissions in an isolated runtime environment.</p>
-                </div>
-                <button class="btn-action" onclick="switchTab('games')">Browse Games →</button>
-            </div>
-
-            <div class="hub-card">
-                <div>
-                    <div class="hub-icon">🎧</div>
-                    <h3>Audio & Music</h3>
-                    <p>Original instrumental scores, ambient soundtracks, and modular synthesizer recordings.</p>
-                </div>
-                <button class="btn-action" onclick="switchTab('music')">Listen to Audio →</button>
-            </div>
-
-            <div class="hub-card">
-                <div>
-                    <div class="hub-icon">⚙</div>
-                    <h3>Technical Projects</h3>
-                    <p>Software utilities, algorithms, web development experiments, and repository documentation.</p>
-                </div>
-                <button class="btn-action" onclick="switchTab('projects')">View Projects →</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="essays" class="tab-content">
-        <div id="essays-list-view">
-            <div class="page-banner">
-                <h1 class="page-title">Essays & Inquiries</h1>
-                <p class="page-subtitle">Rigorous long-form discourse on identity, metaphysics, and human perception.</p>
-            </div>
-
-            <ul class="essay-list">
-                <li class="essay-card" onclick="openEssay('essay-anatta')">
-                    <div class="card-meta">
-                        <span class="tag-pill">Philosophy & Religion</span>
-                        <span>•</span>
-                        <span>4 min read</span>
-                    </div>
-                    <h3>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h3>
-                    <p>An inquiry into the foundational doctrine of non-self, the 5 aggregates, neuroscientific correlations, and why separating anatta from anicca and dukkha contradicts Buddhist philosophy.</p>
+            <h2 class="section-title">Selected work</h2>
+            <ul class="work-list">
+                <li>
+                    <a class="work-row" href="#games">
+                        <span class="work-kind">Game</span>
+                        <span class="work-title">Angel Ascent</span>
+                        <span class="work-desc">An open-world platformer. Fight down through the underworld to beat Hades, then climb back up to face the gods of Olympus.</span>
+                    </a>
                 </li>
-
-                <li class="essay-card" onclick="openEssay('essay-identity')">
-                    <div class="card-meta">
-                        <span class="tag-pill">Social Philosophy</span>
-                        <span>•</span>
-                        <span>4 min read</span>
-                    </div>
-                    <h3>The Illusion of the Intrinsic Self: Identity as a Social Construct</h3>
-                    <p>A rigorous demonstration through thought experiments and evolutionary biology that identity is neither biological nor intrinsic, but an emergent social construct.</p>
+                <li>
+                    <a class="work-row" href="#essay-anatta">
+                        <span class="work-kind">Essay</span>
+                        <span class="work-title">‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</span>
+                        <span class="work-desc">Why anatta only makes sense alongside impermanence and suffering, and what neuroscience says about the self.</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="work-row" href="#essay-identity">
+                        <span class="work-kind">Essay</span>
+                        <span class="work-title">The Illusion of the Intrinsic Self: Identity as a Social Construct</span>
+                        <span class="work-desc">Thought experiments, evolution and feral children as evidence that identity comes from society, not from within.</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="work-row" href="#games">
+                        <span class="work-kind">Game</span>
+                        <span class="work-title">3D Ball Game</span>
+                        <span class="work-desc">A 3D physics runner. Roll along a generated course, dodge gaps and barriers, and see how far you get.</span>
+                    </a>
                 </li>
             </ul>
-        </div>
+        </section>
 
-        <div id="essay-anatta" class="essay-view">
-            <div class="back-nav">
-                <button class="back-btn" onclick="closeEssay('essay-anatta')">← Return to Essay List</button>
+        <!-- Essays -->
+        <section id="page-essays" class="page">
+            <div class="page-head">
+                <h1>Essays</h1>
+                <p>Longer pieces on identity, the self and Buddhist philosophy.</p>
             </div>
-            <article>
-                <header class="essay-header">
-                    <h1>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h1>
-                    <div class="reader-meta">
-                        <span>Philosophy & Religion</span>
-                        <span>•</span>
-                        <span>4 min read</span>
-                    </div>
-                </header>
-                <div class="reader-body">
-                    <p>The ultimate epitome of Buddhist practice is the achievement of enlightenment - Bodhi. In order to guide followers toward achieving this awakened state, the Buddha teaches the foundational principle of anatta, a concept that literally translates to having no permanent soul or fundamental, unchanging self. By fully embracing this radical idea, the Buddha argues that an individual can successfully overcome the suffering that characterises human existence. However, granting anatta the most importance directly contradicts the philosophy itself.</p>
-                    <p>The meaning of Anatta is having no self or no soul. This means people do not inherently have an identity. Instead, the sense of self is made of the 5 aggregates. These are form, sensation, perception, mental formations, and consciousness. It is thought that the overlapping of these components constitute a being's personality and experience. Together, the 5 aggregates can create emergent properties such as consciousness and are subject to change. Buddhism teaches that if one learns to let the rigid idea of self go, then they can separate their suffering from their experience. When the illusion of the ego is removed, one naturally becomes significantly more compassionate and empathetic toward all living beings, as the boundaries between the self and the rest of the world begin to go. However, strictly arguing that anatta is the single most important insight is a vast oversimplification of a highly complex philosophy. In reality, the Buddha’s extensive teachings were never meant to be ordered or distinguished from one another. Much like the fluid idea of anatta itself, the teachings are inherently connected.</p>
-                    <p>All of the major core tenets of Buddhism function together. Concepts such as Karma (the universal law of cause and effect), Nirvana (the ultimate liberation and sustained state of supreme enlightenment), and Samsara (the continuous cycle of life, death, and rebirth) do not exist alone, they all interact deeply with principles such as anatta within an intricate, beautifully woven web of spiritual teachings. One cannot fully understand a soul-less world without the key principles of annica or enlightenment itself.</p>
-                    <p>Anatta provides a crucial philosophical baseline for Buddhism. It establishes a view of reality where everything we perceive is merely a temporary, ever-shifting mixture of physical and mental elements. Within this framework, what we hold on to as the "self" is revealed to be nothing more than a powerful mental construct, a persistent illusion fabricated by the mind. With this base theory securely in place, all of the other spiritual principles logically fit on top of this fundamental idea, building a cohesive path to liberation.</p>
-                    <p>Yet, this baseline requires the support of the broader philosophy to be fully realized. Other core tenets, specifically the other two marks of existence—anicca (impermanence) and dukkha (suffering)—are precisely what allow anatta to make rational sense. Standing entirely alone, anatta cannot be fully comprehended without the vital accompanying idea of anicca, the universal truth that absolutely everything is impermanent. Because everything in the universe is continuously changing, a permanent, static self simply cannot exist, linking these essential insights together.</p>
-                    <p>On the other hand, according to neuroscience, the idea of anatta correlates exactly to scientific findings. For instance, the psychologist Bruce Hood thought that "The self is not a thing but a process—a constantly shifting illusion... We are a narrative that our brain constructs." There is analytical proof from testing on people with amnesia that identity is not a permanent entity, instead it is a mental construct. This is exactly the same idea as the Buddha’s anatta, except proven thousands of years later.</p>
-                    <p>Although anatta’s profound impact still lasts, and is proven, anatta on its own cannot stop suffering. The Buddha’s quote: “This is called a thicket of views, a wilderness of views, a contortion of views, a writhing of views, a fetter of views. Bound by a fetter of views, the uninstructed run-of-the-mill person is not freed from birth, aging, & death, from sorrow, lamentation, pain, distress, & despair. He is not freed, I tell you, from suffering & stress.” This quote explicitly portrays anatta as not a goal in itself, but as a tool. Buddhism teaches that anatta is a way of thought, not an idea that can actually help the world as it is. Still, anatta can be used along other core principles of Buddhism to alleviate suffering from the world.</p>
-                    <p>In conclusion, I believe that anatta is a groundbreaking idea that is still weathering the storms of time even today. However, even though it is undoubtedly the bedrock of all Buddhist beliefs, teachings and the path to enlightenment, anatta itself is not the answer to suffering, Buddhism’s main problem. Instead, it is the groundwork for other principles, such as the four noble truths, to solve the problem of suffering together.</p>
-                </div>
-            </article>
-        </div>
-
-        <div id="essay-identity" class="essay-view">
-            <div class="back-nav">
-                <button class="back-btn" onclick="closeEssay('essay-identity')">← Return to Essay List</button>
-            </div>
-            <article>
-                <header class="essay-header">
-                    <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
-                    <div class="reader-meta">
-                        <span>Social Philosophy</span>
-                        <span>•</span>
-                        <span>4 min read</span>
-                    </div>
-                </header>
-                <div class="reader-body">
-                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
-                    <p>Firstly, if every single person throughout the world were identical - they have the same body and emotional tendencies - I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
-                    <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
-                    <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
-                    <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
-                    <p>Additionally, we adopt roles given to use. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
-                    <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies(University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful - they are just an extremely complicated melange of primordial instincts. Moreover, thoughts are heavily influenced from our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
-                    <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe - ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment and experiences I have lived through.</p>
-                </div>
-            </article>
-        </div>
-    </div>
-
-    <div id="games" class="tab-content">
-        <div class="page-banner">
-            <h1 class="page-title">Interactive Game Studio</h1>
-            <p class="page-subtitle">Sandboxed web runtimes loaded on demand via subdirectories.</p>
-        </div>
-
-        <div class="game-viewport-card" id="game-stage-wrapper">
-            <div class="game-viewport-header">
-                <div class="game-status">
-                    <span class="status-dot"></span>
-                    <span id="active-game-title">PLAYER READY</span>
-                </div>
-                <div style="display: flex; gap: 0.5rem;">
-                    <button class="back-btn" onclick="reloadActiveGame()" style="padding: 0.3rem 0.75rem; font-size: 0.75rem;">Reload 🔄</button>
-                    <button class="back-btn" onclick="unloadActiveGame()" style="padding: 0.3rem 0.75rem; font-size: 0.75rem;">Close ✖</button>
-                </div>
-            </div>
-
-            <div class="game-stage">
-                <div class="game-stage-idle" id="game-idle-screen">
-                    <div class="idle-icon">🎮</div>
-                    <h3 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--gold-light); margin-bottom: 0.4rem;">Select a Title to Play</h3>
-                    <p style="color: #94a3b8; max-width: 480px; font-size: 0.95rem;">
-                        Games load in a sandboxed runtime when you click "Launch Game" below, keeping memory clear when not playing.
-                    </p>
-                </div>
-                <iframe id="active-game-frame" src="" allowfullscreen></iframe>
-            </div>
-        </div>
-
-        <h2 style="font-family: var(--font-display); color: #111827; margin-bottom: 1.25rem; font-size: 1.5rem;">Available Titles</h2>
-        <div class="game-grid">
-            <div class="game-browser-card">
-                <div>
-                    <div class="card-meta">
-                        <span class="tag-pill">WebGL / Three.js</span>
-                        <span>•</span>
-                        <span>Physics Runner</span>
-                    </div>
-                    <h3>3D Ball Game</h3>
-                    <p>Navigate a procedural obstacle platform, avoid gaps and barriers, and rack up distance in this 3D physics runner.</p>
-                </div>
-                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                    <button class="btn-action" onclick="launchGame('https://neutrinocoder.github.io/3dballgame/', '3D Ball Game')">Launch Game 🕹</button>
-                    <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: var(--cream-alt); color: var(--crimson-primary); border: 1px solid var(--border-crimson);">
-                        GitHub Repo ↗
+            <ul class="essay-list">
+                <li>
+                    <a class="essay-link" href="#essay-anatta">
+                        <div class="meta">Philosophy and religion, 4 min read</div>
+                        <h3>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h3>
+                        <p>An inquiry into the doctrine of non-self, the five aggregates and what neuroscience adds, and why separating anatta from anicca and dukkha goes against Buddhist philosophy.</p>
                     </a>
+                </li>
+                <li>
+                    <a class="essay-link" href="#essay-identity">
+                        <div class="meta">Social philosophy, 4 min read</div>
+                        <h3>The Illusion of the Intrinsic Self: Identity as a Social Construct</h3>
+                        <p>Using thought experiments and evolutionary biology to argue that identity is neither biological nor intrinsic, but something built by society.</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Essay: anatta -->
+        <article id="page-essay-anatta" class="page reader">
+            <a class="back-link" href="#essays">← All essays</a>
+            <h1>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h1>
+            <div class="meta">Philosophy and religion, 4 min read</div>
+            <div class="reader-body">
+                <p>The ultimate epitome of Buddhist practice is the achievement of enlightenment - Bodhi. In order to guide followers toward achieving this awakened state, the Buddha teaches the foundational principle of anatta, a concept that literally translates to having no permanent soul or fundamental, unchanging self. By fully embracing this radical idea, the Buddha argues that an individual can successfully overcome the suffering that characterises human existence. However, granting anatta the most importance directly contradicts the philosophy itself.</p>
+                <p>The meaning of Anatta is having no self or no soul. This means people do not inherently have an identity. Instead, the sense of self is made of the 5 aggregates. These are form, sensation, perception, mental formations, and consciousness. It is thought that the overlapping of these components constitute a being's personality and experience. Together, the 5 aggregates can create emergent properties such as consciousness and are subject to change. Buddhism teaches that if one learns to let the rigid idea of self go, then they can separate their suffering from their experience. When the illusion of the ego is removed, one naturally becomes significantly more compassionate and empathetic toward all living beings, as the boundaries between the self and the rest of the world begin to go. However, strictly arguing that anatta is the single most important insight is a vast oversimplification of a highly complex philosophy. In reality, the Buddha’s extensive teachings were never meant to be ordered or distinguished from one another. Much like the fluid idea of anatta itself, the teachings are inherently connected.</p>
+                <p>All of the major core tenets of Buddhism function together. Concepts such as Karma (the universal law of cause and effect), Nirvana (the ultimate liberation and sustained state of supreme enlightenment), and Samsara (the continuous cycle of life, death, and rebirth) do not exist alone, they all interact deeply with principles such as anatta within an intricate, beautifully woven web of spiritual teachings. One cannot fully understand a soul-less world without the key principles of annica or enlightenment itself.</p>
+                <p>Anatta provides a crucial philosophical baseline for Buddhism. It establishes a view of reality where everything we perceive is merely a temporary, ever-shifting mixture of physical and mental elements. Within this framework, what we hold on to as the "self" is revealed to be nothing more than a powerful mental construct, a persistent illusion fabricated by the mind. With this base theory securely in place, all of the other spiritual principles logically fit on top of this fundamental idea, building a cohesive path to liberation.</p>
+                <p>Yet, this baseline requires the support of the broader philosophy to be fully realized. Other core tenets, specifically the other two marks of existence—anicca (impermanence) and dukkha (suffering)—are precisely what allow anatta to make rational sense. Standing entirely alone, anatta cannot be fully comprehended without the vital accompanying idea of anicca, the universal truth that absolutely everything is impermanent. Because everything in the universe is continuously changing, a permanent, static self simply cannot exist, linking these essential insights together.</p>
+                <p>On the other hand, according to neuroscience, the idea of anatta correlates exactly to scientific findings. For instance, the psychologist Bruce Hood thought that "The self is not a thing but a process—a constantly shifting illusion... We are a narrative that our brain constructs." There is analytical proof from testing on people with amnesia that identity is not a permanent entity, instead it is a mental construct. This is exactly the same idea as the Buddha’s anatta, except proven thousands of years later.</p>
+                <p>Although anatta’s profound impact still lasts, and is proven, anatta on its own cannot stop suffering. The Buddha’s quote: “This is called a thicket of views, a wilderness of views, a contortion of views, a writhing of views, a fetter of views. Bound by a fetter of views, the uninstructed run-of-the-mill person is not freed from birth, aging, &amp; death, from sorrow, lamentation, pain, distress, &amp; despair. He is not freed, I tell you, from suffering &amp; stress.” This quote explicitly portrays anatta as not a goal in itself, but as a tool. Buddhism teaches that anatta is a way of thought, not an idea that can actually help the world as it is. Still, anatta can be used along other core principles of Buddhism to alleviate suffering from the world.</p>
+                <p>In conclusion, I believe that anatta is a groundbreaking idea that is still weathering the storms of time even today. However, even though it is undoubtedly the bedrock of all Buddhist beliefs, teachings and the path to enlightenment, anatta itself is not the answer to suffering, Buddhism’s main problem. Instead, it is the groundwork for other principles, such as the four noble truths, to solve the problem of suffering together.</p>
+            </div>
+            <div class="reader-end">
+                <a class="btn secondary" href="#essay-identity">Next essay: Identity as a Social Construct</a>
+            </div>
+        </article>
+
+        <!-- Essay: identity -->
+        <article id="page-essay-identity" class="page reader">
+            <a class="back-link" href="#essays">← All essays</a>
+            <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
+            <div class="meta">Social philosophy, 4 min read</div>
+            <div class="reader-body">
+                <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
+                <p>Firstly, if every single person throughout the world were identical - they have the same body and emotional tendencies - I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
+                <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
+                <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
+                <p>Furthermore, the example of feral children also proves my point. For instance, the feral child Anna was immobile, expressionless, and indifferent to everything. We do not yet know what she was thinking, but it is clear that she had no clear sense of identity or indeed consciousness. Along with many more stories of feral children, this shows that identity is not innate and therefore can be removed.</p>
+                <p>Additionally, we adopt roles given to use. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
+                <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies(University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful - they are just an extremely complicated melange of primordial instincts. Moreover, thoughts are heavily influenced from our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
+                <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe - ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment and experiences I have lived through.</p>
+            </div>
+            <div class="reader-end">
+                <a class="btn secondary" href="#essay-anatta">Next essay: The Buddha and anatta</a>
+            </div>
+        </article>
+
+        <!-- Games -->
+        <section id="page-games" class="page">
+            <div class="page-head">
+                <h1>Games</h1>
+                <p>Games I've made that run in the browser. Play them here or open them in their own tab.</p>
+            </div>
+
+            <div class="player" id="player" aria-live="polite">
+                <div class="player-bar">
+                    <strong id="player-title">Now playing</strong>
+                    <div class="controls">
+                        <a class="btn small" id="player-newtab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+                        <button class="btn small" type="button" id="player-restart">Restart</button>
+                        <button class="btn small" type="button" id="player-close">Close</button>
+                    </div>
+                </div>
+                <div class="player-stage">
+                    <iframe id="player-frame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
                 </div>
             </div>
 
-            <div class="game-browser-card" style="opacity: 0.85;">
-                <div>
-                    <div class="card-meta">
-                        <span class="tag-pill">Prototype</span>
-                        <span>•</span>
-                        <span>Upcoming</span>
+            <ul class="game-list">
+                <li class="game featured">
+                    <h3>Angel Ascent</h3>
+                    <div class="built-with">Open-world action platformer. Plain JavaScript, Canvas and Web Audio.</div>
+                    <p class="desc">You were the brightest angel of Olympus until Zeus got scared of you and threw you out. Fight your way down through the underworld to beat Hades, then climb back up to take on Ares, Apollo, Athena, Poseidon and Zeus himself. All the art, music and sound are made in code. Works with keyboard and mouse, or touch controls on phones and tablets.</p>
+                    <div class="actions">
+                        <button class="btn" type="button" data-play="/js13k_unicorn_game/" data-title="Angel Ascent">Play here</button>
+                        <a class="btn secondary" href="/js13k_unicorn_game/" target="_blank" rel="noopener">Open in new tab</a>
+                        <a class="btn secondary" href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">Source code</a>
                     </div>
-                    <h3>Project Sandbox</h3>
-                    <p>Template entry for your next game. Create a new folder like <code>games/project-name/</code> and launch it here.</p>
-                </div>
-                <button class="btn-action" style="background: #475569; cursor: not-allowed;">In Development</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="music" class="tab-content">
-        <div class="page-banner">
-            <h1 class="page-title">Music & Compositions</h1>
-            <p class="page-subtitle">Audio recordings, orchestral motifs, and curated tracks from YouTube.</p>
-        </div>
-
-        <!-- Add YouTube Track Card -->
-        <div class="music-add-card">
-            <div class="music-add-header">
-                <h3><span>🎵</span> Store a New Track</h3>
-                <span style="font-size: 0.82rem; color: #786f66;">Supports standard YouTube, youtu.be, & YouTube Music links</span>
-            </div>
-            <form id="music-add-form" onsubmit="handleTrackSubmit(event)">
-                <div class="music-form-grid">
-                    <div class="music-form-group">
-                        <label for="yt-url-input">YouTube Link</label>
-                        <input type="url" id="yt-url-input" class="music-input" placeholder="https://www.youtube.com/watch?v=..." required>
+                </li>
+                <li class="game">
+                    <h3>3D Ball Game</h3>
+                    <div class="built-with">3D physics runner. Three.js.</div>
+                    <p class="desc">Roll along a generated obstacle course, avoid the gaps and barriers, and see how far you can get.</p>
+                    <div class="actions">
+                        <button class="btn" type="button" data-play="/3dballgame/" data-title="3D Ball Game">Play here</button>
+                        <a class="btn secondary" href="/3dballgame/" target="_blank" rel="noopener">Open in new tab</a>
+                        <a class="btn secondary" href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener">Source code</a>
                     </div>
-                    <div class="music-form-group">
-                        <label for="yt-title-input">Track Title</label>
-                        <input type="text" id="yt-title-input" class="music-input" placeholder="e.g. Moonlight Sonata" required>
-                    </div>
-                    <div class="music-form-group">
-                        <label for="yt-desc-input">Artist / Genre (Optional)</label>
-                        <input type="text" id="yt-desc-input" class="music-input" placeholder="e.g. Classical / Piano">
-                    </div>
-                    <button type="submit" class="btn-action" style="padding: 0.65rem 1.25rem; font-size: 0.9rem; white-space: nowrap;">Save Track ➕</button>
-                </div>
-            </form>
-        </div>
+                </li>
+            </ul>
+        </section>
 
-        <!-- Dynamic Music Grid -->
-        <div id="music-tracks-container" class="music-grid">
-            <!-- Populated dynamically by JavaScript -->
-        </div>
-
-        <!-- Storage Info Card -->
-        <div style="margin-top: 2rem; padding: 1.25rem; background: var(--cream-alt); border-radius: 8px; border: 1px solid var(--border-gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <div>
-                <strong style="color: var(--crimson-dark);">Storage & Sync Tip:</strong>
-                <p style="font-size: 0.88rem; color: #554e47; margin-top: 0.25rem;">
-                    Tracks added through this form are saved in your browser's local storage. You can also define permanent tracks in <code>DEFAULT_TRACKS</code> in this file's JavaScript.
-                </p>
+        <!-- Music -->
+        <section id="page-music" class="page">
+            <div class="page-head">
+                <h1>Music</h1>
+                <p>Recordings and compositions.</p>
             </div>
-            <button class="back-btn" onclick="clearAllCustomTracks()" style="padding: 0.4rem 0.85rem; font-size: 0.78rem;">Reset Saved Tracks 🔄</button>
-        </div>
-    </div>
+            <div id="music-tracks" class="music-grid"></div>
+        </section>
 
-    <div id="projects" class="tab-content">
-        <div class="page-banner">
-            <h1 class="page-title">Engineering & Code</h1>
-            <p class="page-subtitle">Open source software, computational experiments, and tools.</p>
-        </div>
-        <div style="background: #ffffff; border: 1px solid var(--border-crimson); padding: 2.5rem; border-radius: 12px;">
-            <h3 style="font-family: var(--font-display); color: #111827; margin-bottom: 0.5rem;">Repository Index</h3>
-            <p style="color: #64748b; margin-bottom: 1.5rem;">Selected software repositories and engineering builds.</p>
-            <div class="hub-card" style="margin-bottom: 1rem;">
-                <h3>3D Ball Game</h3>
-                <p>Interactive 3D ball course engine built using Three.js with full collision detection and smooth procedural rendering.</p>
-                <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener noreferrer" class="btn-action">Inspect Code on GitHub ↗</a>
+        <!-- Code -->
+        <section id="page-code" class="page">
+            <div class="page-head">
+                <h1>Code</h1>
+                <p>The source for my games and other projects is on GitHub.</p>
             </div>
-        </div>
-    </div>
+            <ul class="repo-list">
+                <li>
+                    <div>
+                        <h3>Angel Ascent</h3>
+                        <p>An open-world platformer with no libraries. Graphics are drawn with Canvas 2D and all music and sound are generated with the Web Audio API. Started as a 13 KB entry for the js13k game jam.</p>
+                    </div>
+                    <a href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">View on GitHub</a>
+                </li>
+                <li>
+                    <div>
+                        <h3>3D Ball Game</h3>
+                        <p>A 3D ball course built with Three.js, with collision detection and a procedurally generated track.</p>
+                    </div>
+                    <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener">View on GitHub</a>
+                </li>
+            </ul>
+            <p style="margin-top: 1.5rem;"><a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">All projects on GitHub</a></p>
+        </section>
 
-    <div id="about" class="tab-content">
-        <div class="page-banner">
-            <h1 class="page-title">About the Author</h1>
-            <p class="page-subtitle">Background, multidisciplinary work, and contact details.</p>
-        </div>
-        <div style="background: #ffffff; border: 1px solid var(--border-crimson); padding: 2.5rem; border-radius: 12px;">
-            <p style="font-size: 1.1rem; color: #44403c;">
-                Welcome to my digital repository. I explore intersections across philosophy, interactive software, sound design, and epistemology.
-            </p>
-        </div>
+        <!-- About -->
+        <section id="page-about" class="page">
+            <div class="page-head">
+                <h1>About</h1>
+            </div>
+            <div class="about-body">
+                <p>I'm Aadit Mukhopadhyay. I'm interested in where philosophy, software and sound meet, so I write essays, make games and compose music.</p>
+                <p>You can find my code on <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a>.</p>
+            </div>
+        </section>
+
     </div>
 </main>
 
-<footer>
-    <div style="font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.05em; color: var(--gold-light);">Aadit Mukhopadhyay</div>
-    <p>© 2026 • Crafted with pride, philosophy, and code.</p>
+<footer class="site-footer">
+    <div class="wrap">
+        <span>© 2026 Aadit Mukhopadhyay</span>
+        <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a>
+    </div>
 </footer>
 
 <script>
-    // Tab Navigation
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    // ------------------------------------------------------------
+    // Music: add permanent tracks here. The Music page and its link
+    // in the menu only appear once there is at least one track.
+    // Example: { youtubeId: 'dQw4w9WgXcQ', title: 'Track name', note: 'Piano, 2026' }
+    // ------------------------------------------------------------
+    const TRACKS = [];
 
-        const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(
-            btn => btn.textContent.trim().toLowerCase() === tabId.toLowerCase()
-        );
-        if (targetBtn) targetBtn.classList.add('active');
+    const PAGES = ['home', 'essays', 'essay-anatta', 'essay-identity', 'games', 'music', 'code', 'about'];
+    const NAV_PARENT = { 'essay-anatta': 'essays', 'essay-identity': 'essays' };
 
-        const targetContent = document.getElementById(tabId);
-        if (targetContent) targetContent.classList.add('active');
+    function showPage() {
+        let id = location.hash.replace('#', '') || 'home';
+        if (!PAGES.includes(id) || (id === 'music' && TRACKS.length === 0)) id = 'home';
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
 
-        if (tabId === 'essays') {
-            document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
-            document.getElementById('essays-list-view').style.display = 'block';
-        }
+        const navId = NAV_PARENT[id] || id;
+        document.querySelectorAll('.site-nav a').forEach(a => {
+            if (a.dataset.page === navId) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
 
-        if (tabId === 'music') {
-            renderMusicTracks();
-        }
+        document.getElementById('progress-bar').style.width = '0';
+        window.scrollTo(0, 0);
     }
 
-    // Essay Reader toggles
-    function openEssay(essayId) {
-        document.getElementById('essays-list-view').style.display = 'none';
-        document.querySelectorAll('.essay-view').forEach(view => view.style.display = 'none');
-        
-        const view = document.getElementById(essayId);
-        if (view) {
-            view.style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
+    window.addEventListener('hashchange', showPage);
 
-    function closeEssay(essayId) {
-        const view = document.getElementById(essayId);
-        if (view) view.style.display = 'none';
-        document.getElementById('essays-list-view').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Reading Progress Indicator
+    // Reading progress on essay pages only
     window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        document.getElementById('progress-bar').style.width = `${progress}%`;
+        const bar = document.getElementById('progress-bar');
+        if (!document.querySelector('.reader.active')) { bar.style.width = '0'; return; }
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    // Game player
+    const player = document.getElementById('player');
+    const frame = document.getElementById('player-frame');
+
+    function playGame(path, title) {
+        document.getElementById('player-title').textContent = title;
+        document.getElementById('player-newtab').href = path;
+        frame.title = title;
+        frame.src = path;
+        player.classList.add('active');
+        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        frame.addEventListener('load', () => frame.focus(), { once: true });
+    }
+
+    document.querySelectorAll('[data-play]').forEach(btn => {
+        btn.addEventListener('click', () => playGame(btn.dataset.play, btn.dataset.title));
     });
 
-    // ==========================================
-    // SCALABLE IFRAME GAME CONTROLLER
-    // ==========================================
-    function launchGame(gamePath, title) {
-        const frame = document.getElementById('active-game-frame');
-        const idleScreen = document.getElementById('game-idle-screen');
-        const titleBadge = document.getElementById('active-game-title');
-        const stageWrapper = document.getElementById('game-stage-wrapper');
+    document.getElementById('player-restart').addEventListener('click', () => {
+        if (frame.src) frame.src = frame.src;
+    });
 
-        titleBadge.innerText = `RUNNING: ${title.toUpperCase()}`;
-        idleScreen.style.display = 'none';
-        frame.style.display = 'block';
-        frame.src = gamePath;
+    document.getElementById('player-close').addEventListener('click', () => {
+        frame.removeAttribute('src');
+        player.classList.remove('active');
+    });
 
-        // Smooth scroll right to the player viewport
-        stageWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function unloadActiveGame() {
-        const frame = document.getElementById('active-game-frame');
-        const idleScreen = document.getElementById('game-idle-screen');
-        const titleBadge = document.getElementById('active-game-title');
-
-        frame.src = '';
-        frame.style.display = 'none';
-        idleScreen.style.display = 'flex';
-        titleBadge.innerText = 'PLAYER IDLE';
-    }
-
-    function reloadActiveGame() {
-        const frame = document.getElementById('active-game-frame');
-        if (frame.src && frame.src !== window.location.href) {
-            frame.src = frame.src;
-        }
-    }
-
-    // ==========================================
-    // YOUTUBE MUSIC CONTROLLER & LOCAL STORAGE
-    // ==========================================
-    const MUSIC_STORAGE_KEY = 'creator_portfolio_music_tracks';
-
-    // Default permanent tracks (add permanent tracks here to share with all visitors)
-    const DEFAULT_TRACKS = [];
-
-    function extractYouTubeId(url) {
-        if (!url) return null;
-        const trimmed = url.trim();
-        if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
-            return trimmed;
-        }
-        const regExp = /(?:youtube(?:-nocookie)?\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/;
-        const match = trimmed.match(regExp);
-        return (match && match[1]) ? match[1] : null;
-    }
-
-    function getStoredTracks() {
-        try {
-            const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
-            if (raw) {
-                return JSON.parse(raw);
-            }
-        } catch (e) {
-            console.error('Error loading stored tracks:', e);
-        }
-        return [...DEFAULT_TRACKS];
-    }
-
-    function saveStoredTracks(tracks) {
-        try {
-            localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify(tracks));
-        } catch (e) {
-            console.error('Error saving tracks:', e);
-        }
-    }
-
-    function renderMusicTracks() {
-        const container = document.getElementById('music-tracks-container');
-        if (!container) return;
-
-        const tracks = getStoredTracks();
-
-        if (tracks.length === 0) {
-            container.className = '';
-            container.innerHTML = `
-                <div class="music-empty-state">
-                    <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">🎵</div>
-                    <h3 style="font-family: var(--font-display); color: var(--crimson-dark); margin-bottom: 0.5rem;">No Music Tracks Saved Yet</h3>
-                    <p style="max-width: 480px; margin: 0 auto; line-height: 1.6;">Paste any YouTube or YouTube Music link in the form above and click <strong>"Save Track"</strong> to build your music collection.</p>
-                </div>
-            `;
-            return;
-        }
-
-        container.className = 'music-grid';
-        container.innerHTML = tracks.map(track => `
-            <div class="music-card">
-                <div class="music-player-container">
-                    <iframe 
-                        src="https://www.youtube-nocookie.com/embed/${track.youtubeId}" 
-                        title="${escapeHtml(track.title)}" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                        allowfullscreen
-                        loading="lazy">
-                    </iframe>
-                </div>
-                <div class="music-card-body">
-                    <div>
-                        <div class="music-card-meta">
-                            <span class="tag-pill">${escapeHtml(track.genre || 'YouTube Track')}</span>
-                        </div>
-                        <h4 class="music-card-title">${escapeHtml(track.title)}</h4>
-                        <p class="music-card-desc">${escapeHtml(track.desc || '')}</p>
-                    </div>
-                    <div class="music-card-actions">
-                        <a href="https://www.youtube.com/watch?v=${track.youtubeId}" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; color: var(--crimson-primary); text-decoration: none; font-weight: 600;">
-                            Open on YouTube ↗
-                        </a>
-                        <button class="music-remove-btn" onclick="removeMusicTrack('${track.id}')">Remove ✕</button>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-    }
-
+    // Music
     function escapeHtml(str) {
-        if (!str) return '';
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#039;');
+        return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
     }
 
-    function handleTrackSubmit(event) {
-        event.preventDefault();
-        const urlInput = document.getElementById('yt-url-input');
-        const titleInput = document.getElementById('yt-title-input');
-        const descInput = document.getElementById('yt-desc-input');
-
-        const ytId = extractYouTubeId(urlInput.value);
-        if (!ytId) {
-            alert('Could not parse a valid YouTube Video ID from this link. Please check the URL.');
-            return;
-        }
-
-        const newTrack = {
-            id: 'track_' + Date.now(),
-            youtubeId: ytId,
-            title: titleInput.value.trim(),
-            genre: descInput.value.trim() || 'YouTube Track',
-            desc: `Added on ${new Date().toLocaleDateString()}`
-        };
-
-        const tracks = getStoredTracks();
-        tracks.unshift(newTrack);
-        saveStoredTracks(tracks);
-        renderMusicTracks();
-
-        urlInput.value = '';
-        titleInput.value = '';
-        descInput.value = '';
+    function renderTracks() {
+        if (TRACKS.length === 0) return;
+        document.getElementById('nav-music').hidden = false;
+        document.getElementById('music-tracks').innerHTML = TRACKS.map(t => `
+            <div class="track">
+                <div class="embed">
+                    <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.youtubeId)}" title="${escapeHtml(t.title)}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="body">
+                    <h3>${escapeHtml(t.title)}</h3>
+                    ${t.note ? `<p>${escapeHtml(t.note)}</p>` : ''}
+                </div>
+            </div>`).join('');
     }
 
-    function removeMusicTrack(trackId) {
-        const tracks = getStoredTracks().filter(t => t.id !== trackId);
-        saveStoredTracks(tracks);
-        renderMusicTracks();
-    }
-
-    function clearAllCustomTracks() {
-        if (confirm('Are you sure you want to clear your saved YouTube songs?')) {
-            localStorage.removeItem(MUSIC_STORAGE_KEY);
-            renderMusicTracks();
-        }
-    }
-
-    // Initialize tracks on load
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', renderMusicTracks);
-    } else {
-        renderMusicTracks();
-    }
+    renderTracks();
+    showPage();
 </script>
 
 </body>
