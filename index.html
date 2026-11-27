@@ -5,21 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aadit Mukhopadhyay | Essays, games and music</title>
     <meta name="description" content="Aadit Mukhopadhyay writes essays on philosophy, builds games for the browser and makes music.">
+    <meta name="theme-color" content="#2a070c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --paper: #f6f7f9;
+            --oxblood: #2a070c;
+            --oxblood-2: #3d0b13;
+            --crimson: #8f1d2c;
+            --garnet: #b3263a;
+            --brass: #c9a45c;
+            --brass-soft: rgba(201, 164, 92, 0.45);
+            --ivory: #f6eee6;
+            --page: #faf7f7;
             --surface: #ffffff;
-            --ink: #161a23;
-            --slate: #596070;
-            --rule: #dde1e7;
-            --lapis: #2d3fa8;
-            --lapis-soft: #e8ebf8;
-            --font-ui: 'Schibsted Grotesk', system-ui, sans-serif;
+            --ink: #1d1416;
+            --muted: #6e6064;
+            --rule: #eadfe0;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-ui: 'Hanken Grotesk', system-ui, sans-serif;
             --font-read: 'Newsreader', Georgia, serif;
-            --width: 960px;
+            --width: 1040px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +34,7 @@
         html { scroll-behavior: smooth; }
 
         body {
-            background: var(--paper);
+            background: var(--page);
             color: var(--ink);
             font-family: var(--font-ui);
             font-size: 1rem;
@@ -38,13 +45,16 @@
             flex-direction: column;
         }
 
-        a { color: var(--lapis); text-underline-offset: 3px; }
+        a { color: var(--crimson); text-underline-offset: 3px; }
+        a:hover { color: var(--garnet); }
 
         :focus-visible {
-            outline: 2px solid var(--lapis);
+            outline: 2px solid var(--brass);
             outline-offset: 3px;
             border-radius: 3px;
         }
+
+        img { max-width: 100%; display: block; }
 
         .wrap {
             width: 100%;
@@ -53,21 +63,31 @@
             padding: 0 1.5rem;
         }
 
-        /* Reading progress (essays only) */
         #progress-bar {
             position: fixed;
             top: 0;
             left: 0;
             height: 3px;
             width: 0;
-            background: var(--lapis);
-            z-index: 10;
+            background: var(--brass);
+            z-index: 20;
         }
 
-        /* Header */
+        /* ---------- The red band: header + page titles ---------- */
+        .band {
+            position: relative;
+            color: var(--ivory);
+            background:
+                radial-gradient(1100px 520px at 78% -20%, rgba(179, 38, 58, 0.55), transparent 62%),
+                radial-gradient(700px 380px at -10% 130%, rgba(201, 164, 92, 0.12), transparent 60%),
+                linear-gradient(180deg, var(--oxblood) 0%, var(--oxblood-2) 100%);
+            border-bottom: 1px solid var(--brass-soft);
+        }
+
         .site-header {
-            border-bottom: 1px solid var(--rule);
-            background: var(--paper);
+            background: var(--oxblood);
+            color: var(--ivory);
+            border-bottom: 1px solid rgba(201, 164, 92, 0.22);
         }
 
         .site-header .wrap {
@@ -76,85 +96,99 @@
             justify-content: space-between;
             gap: 1rem 2rem;
             flex-wrap: wrap;
-            padding-top: 1.1rem;
-            padding-bottom: 1.1rem;
+            padding-top: 1.35rem;
+            padding-bottom: 1.35rem;
         }
 
         .site-name {
-            font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: -0.01em;
-            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--ivory);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
         }
 
-        .site-nav {
-            display: flex;
-            gap: 0.25rem 1.5rem;
-            flex-wrap: wrap;
+        .site-name:hover { color: #fff; }
+
+        .monogram {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--brass);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            color: var(--brass);
+            letter-spacing: 0;
         }
+
+        .site-nav { display: flex; gap: 0.25rem 1.75rem; flex-wrap: wrap; }
 
         .site-nav a {
-            color: var(--slate);
+            color: rgba(246, 238, 230, 0.72);
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.95rem;
-            padding: 0.2rem 0;
-            border-bottom: 2px solid transparent;
+            font-size: 0.98rem;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid transparent;
         }
 
-        .site-nav a:hover { color: var(--ink); }
+        .site-nav a:hover { color: var(--ivory); }
 
         .site-nav a[aria-current="page"] {
-            color: var(--ink);
-            border-bottom-color: var(--lapis);
+            color: var(--ivory);
+            border-bottom-color: var(--brass);
         }
 
-        /* Pages */
-        main { flex: 1; padding: 3.5rem 0 5rem; }
+        .band-title { padding-top: 2.5rem; padding-bottom: 3.25rem; }
 
-        .page { display: none; }
-        .page.active { display: block; }
-
-        .page-head { margin-bottom: 2.5rem; max-width: 40rem; }
-
-        .page-head h1 {
-            font-size: 2.25rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            margin-bottom: 0.6rem;
+        .band-title h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(2.6rem, 6vw, 3.75rem);
+            line-height: 1.05;
+            letter-spacing: -0.005em;
+            margin-bottom: 0.75rem;
         }
 
-        .page-head p { color: var(--slate); font-size: 1.1rem; }
-
-        h2.section-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin: 0 0 1rem;
+        .band-title p {
+            color: rgba(246, 238, 230, 0.78);
+            font-size: 1.1rem;
+            max-width: 38rem;
         }
 
-        /* Home */
-        .intro { margin-bottom: 4.5rem; }
+        /* Home hero */
+        .hero { padding-top: 4.5rem; padding-bottom: 5.5rem; }
 
-        .intro h1 {
-            font-size: clamp(2.75rem, 8.5vw, 5.75rem);
-            font-weight: 800;
-            letter-spacing: -0.045em;
-            line-height: 0.95;
-            margin-bottom: 1.5rem;
+        .hero h1 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(3.4rem, 10vw, 7rem);
+            line-height: 0.92;
+            letter-spacing: -0.015em;
+            margin-bottom: 1.75rem;
         }
 
-        .intro p {
-            font-family: var(--font-read);
-            font-size: clamp(1.25rem, 2.4vw, 1.55rem);
-            line-height: 1.45;
-            color: #303645;
+        .hero .ornament {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--brass), transparent);
+            margin-bottom: 1.75rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            line-height: 1.55;
+            color: rgba(246, 238, 230, 0.85);
             max-width: 34rem;
-            margin-bottom: 2rem;
+            margin-bottom: 2.25rem;
         }
 
+        /* Buttons */
         .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
         .btn {
@@ -164,148 +198,185 @@
             font-family: var(--font-ui);
             font-size: 0.95rem;
             font-weight: 600;
-            padding: 0.65rem 1.2rem;
-            border-radius: 8px;
-            border: 1px solid var(--ink);
-            background: var(--ink);
+            padding: 0.7rem 1.3rem;
+            border-radius: 6px;
+            border: 1px solid var(--crimson);
+            background: var(--crimson);
             color: #fff;
             text-decoration: none;
             cursor: pointer;
-            transition: background-color 0.15s, color 0.15s;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
         }
 
-        .btn:hover { background: #2b3140; }
+        .btn:hover { background: var(--garnet); border-color: var(--garnet); color: #fff; }
 
-        .btn.secondary {
-            background: transparent;
-            color: var(--ink);
-            border-color: #b9bfca;
-        }
+        .btn.ghost { background: transparent; color: var(--crimson); border-color: #d9c3c6; }
+        .btn.ghost:hover { border-color: var(--crimson); background: #fff; color: var(--crimson); }
 
-        .btn.secondary:hover { background: var(--surface); border-color: var(--ink); }
+        .band .btn { background: var(--brass); border-color: var(--brass); color: var(--oxblood); }
+        .band .btn:hover { background: #d8b56f; border-color: #d8b56f; color: var(--oxblood); }
+        .band .btn.ghost { background: transparent; color: var(--ivory); border-color: rgba(246, 238, 230, 0.35); }
+        .band .btn.ghost:hover { border-color: var(--ivory); background: rgba(255, 255, 255, 0.06); color: #fff; }
 
         .btn.small { font-size: 0.875rem; padding: 0.45rem 0.9rem; }
 
-        /* Work index (home) */
-        .work-list { list-style: none; border-top: 1px solid var(--rule); }
+        /* ---------- Pages ---------- */
+        main { flex: 1; }
+        .page { display: none; }
+        .page.active { display: block; }
 
+        .content { padding-top: 4rem; padding-bottom: 5.5rem; }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 2rem;
+            color: var(--oxblood-2);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Featured game */
+        .feature {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 4.5rem;
+        }
+
+        .feature-shot {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 24px 50px -20px rgba(42, 7, 12, 0.55);
+            border: 1px solid #e4d3d5;
+            background: #120a14;
+        }
+
+        .feature-shot { display: block; align-self: center; }
+        .feature-shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+
+        .kicker { color: var(--crimson); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+        .feature h2, .feature h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: clamp(2.4rem, 4.5vw, 3.1rem);
+            line-height: 1;
+            color: var(--oxblood-2);
+            margin-bottom: 1rem;
+        }
+
+        .feature p { color: #43373a; margin-bottom: 1.75rem; max-width: 30rem; }
+
+        /* Work list */
+        .work-list { list-style: none; border-top: 1px solid var(--rule); }
         .work-list li { border-bottom: 1px solid var(--rule); }
 
         .work-row {
             display: grid;
-            grid-template-columns: 6rem 1fr;
-            gap: 0.25rem 1.5rem;
-            padding: 1.25rem 0.75rem;
-            margin: 0 -0.75rem;
+            grid-template-columns: 6.5rem 1fr;
+            gap: 0.3rem 1.5rem;
+            padding: 1.4rem 1rem;
+            margin: 0 -1rem;
             text-decoration: none;
             color: inherit;
             border-radius: 8px;
+            transition: background-color 0.15s;
         }
 
-        .work-row:hover { background: var(--surface); }
-        .work-row:hover .work-title { color: var(--lapis); }
+        .work-row:hover { background: var(--surface); color: inherit; }
+        .work-row:hover .work-title { color: var(--crimson); }
 
-        .work-kind {
-            color: var(--slate);
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding-top: 0.2rem;
-        }
+        .work-kind { color: var(--muted); font-size: 0.9rem; font-weight: 500; padding-top: 0.45rem; }
 
         .work-title {
-            font-size: 1.2rem;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
             font-weight: 600;
-            letter-spacing: -0.01em;
-            line-height: 1.35;
+            line-height: 1.2;
+            transition: color 0.15s;
         }
 
-        .work-desc {
-            grid-column: 2;
-            color: var(--slate);
-            max-width: 40rem;
-        }
+        .work-desc { grid-column: 2; color: var(--muted); max-width: 42rem; }
 
-        /* Essay list */
+        /* Essays */
         .essay-list { list-style: none; border-top: 1px solid var(--rule); }
         .essay-list li { border-bottom: 1px solid var(--rule); }
 
         .essay-link {
             display: block;
-            padding: 1.75rem 0.75rem;
-            margin: 0 -0.75rem;
+            padding: 2rem 1rem;
+            margin: 0 -1rem;
             text-decoration: none;
             color: inherit;
             border-radius: 8px;
+            transition: background-color 0.15s;
         }
 
-        .essay-link:hover { background: var(--surface); }
-        .essay-link:hover h3 { color: var(--lapis); }
+        .essay-link:hover { background: var(--surface); color: inherit; }
+        .essay-link:hover h3 { color: var(--crimson); }
 
         .essay-link h3 {
-            font-family: var(--font-read);
-            font-size: 1.6rem;
-            font-weight: 500;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-            margin-bottom: 0.5rem;
-            max-width: 42rem;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 0.6rem;
+            max-width: 44rem;
+            transition: color 0.15s;
         }
 
-        .essay-link p { color: var(--slate); max-width: 42rem; }
+        .essay-link p { color: var(--muted); max-width: 42rem; }
 
-        .meta { color: var(--slate); font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.5rem; }
+        .band .meta { color: rgba(246, 238, 230, 0.7); margin: 0; }
 
-        /* Essay reader */
-        .reader { max-width: 42rem; }
-
+        /* Reader */
         .back-link {
             display: inline-block;
-            color: var(--slate);
+            color: rgba(246, 238, 230, 0.75);
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
         }
 
-        .back-link:hover { color: var(--ink); }
+        .back-link:hover { color: var(--ivory); }
 
-        .reader h1 {
-            font-family: var(--font-read);
-            font-size: clamp(2rem, 4.5vw, 2.75rem);
-            font-weight: 500;
-            line-height: 1.15;
-            letter-spacing: -0.015em;
-            margin-bottom: 1rem;
-        }
+        .band-title.reader-title h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); max-width: 46rem; }
 
-        .reader .meta {
-            padding-bottom: 2rem;
-            margin-bottom: 2.5rem;
-            border-bottom: 1px solid var(--rule);
-        }
+        .reader { max-width: 42rem; }
 
         .reader-body {
             font-family: var(--font-read);
             font-size: 1.25rem;
             line-height: 1.75;
-            color: #232836;
+            color: #2a2022;
         }
 
         .reader-body p + p { margin-top: 1.4rem; }
 
-        .reader-end {
-            margin-top: 3.5rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--rule);
+        .reader-body p:first-child::first-letter {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--crimson);
+            float: left;
+            font-size: 4.4rem;
+            line-height: 0.85;
+            margin: 0.35rem 0.6rem 0 0;
         }
+
+        .reader-end { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 
         /* Games */
         .player {
             display: none;
-            background: var(--ink);
-            border-radius: 12px;
+            background: #100508;
+            border: 1px solid var(--brass-soft);
+            border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 24px 50px -24px rgba(42, 7, 12, 0.6);
         }
 
         .player.active { display: block; }
@@ -315,61 +386,41 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
+            flex-wrap: wrap;
             padding: 0.7rem 0.9rem 0.7rem 1.25rem;
-            color: #fff;
+            color: var(--ivory);
+            background: var(--oxblood);
+            border-bottom: 1px solid var(--brass-soft);
         }
 
-        .player-bar strong { font-weight: 600; }
-
+        .player-bar strong { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
         .player-bar .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .player-bar .btn { background: transparent; border-color: rgba(246, 238, 230, 0.3); color: var(--ivory); }
+        .player-bar .btn:hover { border-color: var(--ivory); background: rgba(255, 255, 255, 0.06); }
 
-        .player-bar .btn {
-            background: transparent;
-            border-color: #4a5163;
-            color: #fff;
+        .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; background: #000; }
+        .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        .game-more {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem 2rem;
+            align-items: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
         }
 
-        .player-bar .btn:hover { background: #2b3140; }
-
-        .player-stage {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            max-height: 75vh;
-            background: #000;
+        .game-more h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 2rem;
+            color: var(--oxblood-2);
+            line-height: 1.1;
+            margin-bottom: 0.4rem;
         }
 
-        .player-stage iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .game-list { list-style: none; display: grid; gap: 1.25rem; }
-
-        .game {
-            background: var(--surface);
-            border: 1px solid var(--rule);
-            border-radius: 12px;
-            padding: 1.75rem;
-        }
-
-        .game.featured { padding: 2.25rem; }
-
-        .game h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
-        }
-
-        .game.featured h3 { font-size: 2rem; }
-
-        .game .built-with { color: var(--slate); font-size: 0.9rem; margin-bottom: 1rem; }
-
-        .game p.desc { max-width: 40rem; margin-bottom: 1.5rem; color: #303645; }
+        .game-more p { color: #43373a; max-width: 36rem; }
 
         /* Code */
         .repo-list { list-style: none; border-top: 1px solid var(--rule); }
@@ -380,68 +431,58 @@
             align-items: baseline;
             gap: 0.5rem 2rem;
             flex-wrap: wrap;
-            padding: 1.5rem 0;
+            padding: 1.75rem 0;
             border-bottom: 1px solid var(--rule);
         }
 
-        .repo-list h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
-        .repo-list p { color: var(--slate); max-width: 38rem; }
+        .repo-list h3 { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.15; margin-bottom: 0.3rem; }
+        .repo-list p { color: var(--muted); max-width: 40rem; }
         .repo-list a { font-weight: 600; white-space: nowrap; }
 
         /* Music */
-        .music-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .track {
-            background: var(--surface);
-            border: 1px solid var(--rule);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
+        .music-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .track { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
         .track .embed { position: relative; aspect-ratio: 16 / 9; background: #000; }
         .track iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         .track .body { padding: 1rem 1.25rem 1.25rem; }
-        .track h3 { font-size: 1.05rem; font-weight: 600; }
-        .track p { color: var(--slate); font-size: 0.9rem; }
+        .track h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; }
+        .track p { color: var(--muted); font-size: 0.9rem; }
 
         /* About */
-        .about-body {
-            font-family: var(--font-read);
-            font-size: 1.3rem;
-            line-height: 1.6;
-            max-width: 38rem;
-        }
-
+        .about-body { font-family: var(--font-read); font-size: 1.35rem; line-height: 1.6; max-width: 38rem; }
         .about-body p + p { margin-top: 1.25rem; }
 
         /* Footer */
-        .site-footer { border-top: 1px solid var(--rule); color: var(--slate); font-size: 0.9rem; }
+        .site-footer { color: rgba(246, 238, 230, 0.7); font-size: 0.92rem; border-top: 1px solid var(--brass-soft); border-bottom: 0; }
 
         .site-footer .wrap {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 1rem;
             flex-wrap: wrap;
-            padding-top: 1.75rem;
-            padding-bottom: 2rem;
+            padding-top: 2rem;
+            padding-bottom: 2.25rem;
         }
 
-        .site-footer a { color: var(--slate); }
-        .site-footer a:hover { color: var(--ink); }
+        .site-footer .site-name { font-size: 1.2rem; }
+        .site-footer a:not(.site-name) { color: rgba(246, 238, 230, 0.8); }
+        .site-footer a:not(.site-name):hover { color: var(--ivory); }
+
+        @media (max-width: 820px) {
+            .feature { grid-template-columns: 1fr; gap: 1.75rem; }
+            .game-more { grid-template-columns: 1fr; }
+        }
 
         @media (max-width: 640px) {
-            main { padding-top: 2.5rem; }
+            .hero { padding-top: 3rem; padding-bottom: 4rem; }
+            .content { padding-top: 3rem; padding-bottom: 4rem; }
             .work-row { grid-template-columns: 1fr; }
             .work-desc { grid-column: 1; }
             .work-kind { padding-top: 0; }
-            .game, .game.featured { padding: 1.5rem; }
-            .game.featured h3 { font-size: 1.6rem; }
             .reader-body { font-size: 1.15rem; }
             .player-stage { aspect-ratio: 4 / 5; }
+            .essay-link h3 { font-size: 1.7rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -456,7 +497,7 @@
 
 <header class="site-header">
     <div class="wrap">
-        <a href="#" class="site-name">Aadit Mukhopadhyay</a>
+        <a href="#" class="site-name"><span class="monogram" aria-hidden="true">A</span>Aadit Mukhopadhyay</a>
         <nav class="site-nav" aria-label="Main">
             <a href="#essays" data-page="essays">Essays</a>
             <a href="#games" data-page="games">Games</a>
@@ -468,28 +509,37 @@
 </header>
 
 <main>
-    <div class="wrap">
 
-        <!-- Home -->
-        <section id="page-home" class="page active">
-            <div class="intro">
+    <!-- Home -->
+    <section id="page-home" class="page active">
+        <div class="band">
+            <div class="wrap hero">
                 <h1>Aadit<br>Mukhopadhyay</h1>
+                <div class="ornament" aria-hidden="true"></div>
                 <p>I write essays about philosophy and the self, build games that run in the browser, and make music.</p>
                 <div class="actions">
                     <a class="btn" href="#games">Play Angel Ascent</a>
-                    <a class="btn secondary" href="#essays">Read the essays</a>
+                    <a class="btn ghost" href="#essays">Read the essays</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap content">
+            <div class="feature">
+                <a class="feature-shot" href="#games"><img src="images/angel-ascent.jpg" alt="The title screen of Angel Ascent" width="1280" height="720"></a>
+                <div>
+                    <div class="kicker">Latest game</div>
+                    <h2>Angel Ascent</h2>
+                    <p>An open-world platformer. Zeus throws you out of Olympus, so you fight down through the underworld to beat Hades, then climb back up to face the gods. All the art, music and sound are made in code.</p>
+                    <div class="actions">
+                        <a class="btn" href="#games">Play now</a>
+                        <a class="btn ghost" href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">Source code</a>
+                    </div>
                 </div>
             </div>
 
-            <h2 class="section-title">Selected work</h2>
+            <h2 class="section-title">More work</h2>
             <ul class="work-list">
-                <li>
-                    <a class="work-row" href="#games">
-                        <span class="work-kind">Game</span>
-                        <span class="work-title">Angel Ascent</span>
-                        <span class="work-desc">An open-world platformer. Fight down through the underworld to beat Hades, then climb back up to face the gods of Olympus.</span>
-                    </a>
-                </li>
                 <li>
                     <a class="work-row" href="#essay-anatta">
                         <span class="work-kind">Essay</span>
@@ -507,19 +557,23 @@
                 <li>
                     <a class="work-row" href="#games">
                         <span class="work-kind">Game</span>
-                        <span class="work-title">3D Ball Game</span>
-                        <span class="work-desc">A 3D physics runner. Roll along a generated course, dodge gaps and barriers, and see how far you get.</span>
+                        <span class="work-title">Obby Maker</span>
+                        <span class="work-desc">A 3D ball game. Roll through obstacle courses on ice, lava and upside-down gravity, or build your own levels in the editor.</span>
                     </a>
                 </li>
             </ul>
-        </section>
+        </div>
+    </section>
 
-        <!-- Essays -->
-        <section id="page-essays" class="page">
-            <div class="page-head">
+    <!-- Essays -->
+    <section id="page-essays" class="page">
+        <div class="band">
+            <div class="wrap band-title">
                 <h1>Essays</h1>
                 <p>Longer pieces on identity, the self and Buddhist philosophy.</p>
             </div>
+        </div>
+        <div class="wrap content">
             <ul class="essay-list">
                 <li>
                     <a class="essay-link" href="#essay-anatta">
@@ -536,15 +590,22 @@
                     </a>
                 </li>
             </ul>
-        </section>
+        </div>
+    </section>
 
-        <!-- Essay: anatta -->
-        <article id="page-essay-anatta" class="page reader">
-            <a class="back-link" href="#essays">← All essays</a>
-            <h1>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h1>
-            <div class="meta">Philosophy and religion, 4 min read</div>
-            <div class="reader-body">
-                <p>The ultimate epitome of Buddhist practice is the achievement of enlightenment - Bodhi. In order to guide followers toward achieving this awakened state, the Buddha teaches the foundational principle of anatta, a concept that literally translates to having no permanent soul or fundamental, unchanging self. By fully embracing this radical idea, the Buddha argues that an individual can successfully overcome the suffering that characterises human existence. However, granting anatta the most importance directly contradicts the philosophy itself.</p>
+    <!-- Essay: anatta -->
+    <article id="page-essay-anatta" class="page" data-reader>
+        <div class="band">
+            <div class="wrap band-title reader-title">
+                <a class="back-link" href="#essays">← All essays</a>
+                <h1>‘The Buddha’s most important insight is that humans do not have a soul (anatta).’</h1>
+                <div class="meta">Philosophy and religion, 4 min read</div>
+            </div>
+        </div>
+        <div class="wrap content">
+            <div class="reader">
+                <div class="reader-body">
+                    <p>The ultimate epitome of Buddhist practice is the achievement of enlightenment - Bodhi. In order to guide followers toward achieving this awakened state, the Buddha teaches the foundational principle of anatta, a concept that literally translates to having no permanent soul or fundamental, unchanging self. By fully embracing this radical idea, the Buddha argues that an individual can successfully overcome the suffering that characterises human existence. However, granting anatta the most importance directly contradicts the philosophy itself.</p>
                 <p>The meaning of Anatta is having no self or no soul. This means people do not inherently have an identity. Instead, the sense of self is made of the 5 aggregates. These are form, sensation, perception, mental formations, and consciousness. It is thought that the overlapping of these components constitute a being's personality and experience. Together, the 5 aggregates can create emergent properties such as consciousness and are subject to change. Buddhism teaches that if one learns to let the rigid idea of self go, then they can separate their suffering from their experience. When the illusion of the ego is removed, one naturally becomes significantly more compassionate and empathetic toward all living beings, as the boundaries between the self and the rest of the world begin to go. However, strictly arguing that anatta is the single most important insight is a vast oversimplification of a highly complex philosophy. In reality, the Buddha’s extensive teachings were never meant to be ordered or distinguished from one another. Much like the fluid idea of anatta itself, the teachings are inherently connected.</p>
                 <p>All of the major core tenets of Buddhism function together. Concepts such as Karma (the universal law of cause and effect), Nirvana (the ultimate liberation and sustained state of supreme enlightenment), and Samsara (the continuous cycle of life, death, and rebirth) do not exist alone, they all interact deeply with principles such as anatta within an intricate, beautifully woven web of spiritual teachings. One cannot fully understand a soul-less world without the key principles of annica or enlightenment itself.</p>
                 <p>Anatta provides a crucial philosophical baseline for Buddhism. It establishes a view of reality where everything we perceive is merely a temporary, ever-shifting mixture of physical and mental elements. Within this framework, what we hold on to as the "self" is revealed to be nothing more than a powerful mental construct, a persistent illusion fabricated by the mind. With this base theory securely in place, all of the other spiritual principles logically fit on top of this fundamental idea, building a cohesive path to liberation.</p>
@@ -552,19 +613,27 @@
                 <p>On the other hand, according to neuroscience, the idea of anatta correlates exactly to scientific findings. For instance, the psychologist Bruce Hood thought that "The self is not a thing but a process—a constantly shifting illusion... We are a narrative that our brain constructs." There is analytical proof from testing on people with amnesia that identity is not a permanent entity, instead it is a mental construct. This is exactly the same idea as the Buddha’s anatta, except proven thousands of years later.</p>
                 <p>Although anatta’s profound impact still lasts, and is proven, anatta on its own cannot stop suffering. The Buddha’s quote: “This is called a thicket of views, a wilderness of views, a contortion of views, a writhing of views, a fetter of views. Bound by a fetter of views, the uninstructed run-of-the-mill person is not freed from birth, aging, &amp; death, from sorrow, lamentation, pain, distress, &amp; despair. He is not freed, I tell you, from suffering &amp; stress.” This quote explicitly portrays anatta as not a goal in itself, but as a tool. Buddhism teaches that anatta is a way of thought, not an idea that can actually help the world as it is. Still, anatta can be used along other core principles of Buddhism to alleviate suffering from the world.</p>
                 <p>In conclusion, I believe that anatta is a groundbreaking idea that is still weathering the storms of time even today. However, even though it is undoubtedly the bedrock of all Buddhist beliefs, teachings and the path to enlightenment, anatta itself is not the answer to suffering, Buddhism’s main problem. Instead, it is the groundwork for other principles, such as the four noble truths, to solve the problem of suffering together.</p>
+                </div>
+                <div class="reader-end">
+                    <a class="btn ghost" href="#essay-identity">Next essay: Identity as a Social Construct</a>
+                </div>
             </div>
-            <div class="reader-end">
-                <a class="btn secondary" href="#essay-identity">Next essay: Identity as a Social Construct</a>
-            </div>
-        </article>
+        </div>
+    </article>
 
-        <!-- Essay: identity -->
-        <article id="page-essay-identity" class="page reader">
-            <a class="back-link" href="#essays">← All essays</a>
-            <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
-            <div class="meta">Social philosophy, 4 min read</div>
-            <div class="reader-body">
-                <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
+    <!-- Essay: identity -->
+    <article id="page-essay-identity" class="page" data-reader>
+        <div class="band">
+            <div class="wrap band-title reader-title">
+                <a class="back-link" href="#essays">← All essays</a>
+                <h1>The Illusion of the Intrinsic Self: Identity as a Social Construct</h1>
+                <div class="meta">Social philosophy, 4 min read</div>
+            </div>
+        </div>
+        <div class="wrap content">
+            <div class="reader">
+                <div class="reader-body">
+                    <p>Over many years, cultures and religions across the globe have attempted to answer the question of identity. For instance, in many religions such as christianity, identity is the soul - the essence of a being. Others believe that identity is physical (such as Democritus) or that identity is the mind. However, I believe that the fundamental wording of the question “what makes you you” is inherently wrong due to the word “you”. This is since ,in my opinion, identity is not just the body, nor the mind. Instead it is a social construct that is hardwired into our brain; therefore, the word “you” can only work if one has meaning to themselves and to others. In the following essay, I shall try to prove this point.</p>
                 <p>Firstly, if every single person throughout the world were identical - they have the same body and emotional tendencies - I would argue that there would be no idea of identity. The only difference between them would be that an individual's primordial instincts (hunger, fatigue, etc) would prompt them at different times. For instance, if 2 people feel hunger and there is only one piece of food, they would both compete for that food. However, if everybody has the same instincts, then their actions will be the same and their only identity left would be their environment and circumstances. This thought experiment shows that if you eliminate all differences between people, there would be no identity. Therefore, identity is not biological nor intrinsic.</p>
                 <p>Another thought experiment, one where there is only one person in the entire world who has never been in contact with anyone, can further prove my point. Since identity is a differentiator, if there is nothing to be differentiated to, one cannot have an identity. In this thought experiment, the person does have an identity since they are different to their environment. In this extreme case, the society they are in would be their environment. Hence, from this I can conclude that one’s place in society is their identity. Note that my definition of society is not in the traditional sense. Instead it is just the surroundings of a person.</p>
                 <p>Biologically, humans evolved to pass on only the strongest genes. The most successful method of performing this was by selfishness. If everybody shared, a relatively weak gene would be passed on and a great identity would not be needed. However, in our world, people are intrinsically selfish. This selfishness can differentiate people from each other, therefore creating identity. However, selfishness alone cannot be directly attributed to identity due to the first thought experiment mentioned above - selfishness in a primordial instinct which is the same for everybody. However, variations of selfishness and primordial and modern tendencies can form identities.</p>
@@ -572,19 +641,23 @@
                 <p>Additionally, we adopt roles given to use. For example, if a child were to teach a younger person but was also taught themselves, they would naturally and instinctively adopt opposite social roles. This, compounded with the fact that society views each profession differently, explicitly shows that people are not bound by one specific identity, but instead are everything society intends them to be.</p>
                 <p>On the contrary, another compelling argument is that you are your thoughts. Given this view, since everybody has thoughts, everyone would have an identity, no matter their circumstances. This view could seem plausible since your thoughts define your actions which can differentiate you from others. However, studies(University of New South Wales) have shown that thoughts are not intentional since brain signals are seen before the patient actually realises their thoughts. This would mean that one’s thoughts are not purposeful - they are just an extremely complicated melange of primordial instincts. Moreover, thoughts are heavily influenced from our surroundings, hence with this line of view, our identity is our environment and circumstances. This leads to the conclusion that if 2 different people lived the exact same life and had the same bodies, they would be exactly the same. This is obviously not true due to the nature of randomness, and hence this idea is flawed.</p>
                 <p>In conclusion, what makes you you is nothing, since a social construct is, for all we know, only relevant for one species in the whole universe - ours. More specifically, a human’s identity is my interactions and roles in society, my meaning for others and myself, the differentiation of myself from my surroundings and the circumstances, environment and experiences I have lived through.</p>
+                </div>
+                <div class="reader-end">
+                    <a class="btn ghost" href="#essay-anatta">Next essay: The Buddha and anatta</a>
+                </div>
             </div>
-            <div class="reader-end">
-                <a class="btn secondary" href="#essay-anatta">Next essay: The Buddha and anatta</a>
-            </div>
-        </article>
+        </div>
+    </article>
 
-        <!-- Games -->
-        <section id="page-games" class="page">
-            <div class="page-head">
+    <!-- Games -->
+    <section id="page-games" class="page">
+        <div class="band">
+            <div class="wrap band-title">
                 <h1>Games</h1>
                 <p>Games I've made that run in the browser. Play them here or open them in their own tab.</p>
             </div>
-
+        </div>
+        <div class="wrap content">
             <div class="player" id="player" aria-live="polite">
                 <div class="player-bar">
                     <strong id="player-title">Now playing</strong>
@@ -599,82 +672,97 @@
                 </div>
             </div>
 
-            <ul class="game-list">
-                <li class="game featured">
+            <div class="feature">
+                <div class="feature-shot"><img src="images/angel-ascent.jpg" alt="The title screen of Angel Ascent" width="1280" height="720"></div>
+                <div>
+                    <div class="kicker">Open-world action platformer</div>
                     <h3>Angel Ascent</h3>
-                    <div class="built-with">Open-world action platformer. Plain JavaScript, Canvas and Web Audio.</div>
-                    <p class="desc">You were the brightest angel of Olympus until Zeus got scared of you and threw you out. Fight your way down through the underworld to beat Hades, then climb back up to take on Ares, Apollo, Athena, Poseidon and Zeus himself. All the art, music and sound are made in code. Works with keyboard and mouse, or touch controls on phones and tablets.</p>
+                    <p>You were the brightest angel of Olympus until Zeus got scared of you and threw you out. Fight your way down through the underworld to beat Hades, then climb back up to take on Ares, Apollo, Athena, Poseidon and Zeus himself. Made in plain JavaScript with no libraries. Plays with keyboard and mouse, or touch controls on a phone.</p>
                     <div class="actions">
                         <button class="btn" type="button" data-play="/js13k_unicorn_game/" data-title="Angel Ascent">Play here</button>
-                        <a class="btn secondary" href="/js13k_unicorn_game/" target="_blank" rel="noopener">Open in new tab</a>
-                        <a class="btn secondary" href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">Source code</a>
+                        <a class="btn ghost" href="/js13k_unicorn_game/" target="_blank" rel="noopener">Open in new tab</a>
+                        <a class="btn ghost" href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">Source code</a>
                     </div>
-                </li>
-                <li class="game">
-                    <h3>3D Ball Game</h3>
-                    <div class="built-with">3D physics runner. Three.js.</div>
-                    <p class="desc">Roll along a generated obstacle course, avoid the gaps and barriers, and see how far you can get.</p>
-                    <div class="actions">
-                        <button class="btn" type="button" data-play="/3dballgame/" data-title="3D Ball Game">Play here</button>
-                        <a class="btn secondary" href="/3dballgame/" target="_blank" rel="noopener">Open in new tab</a>
-                        <a class="btn secondary" href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener">Source code</a>
-                    </div>
-                </li>
-            </ul>
-        </section>
+                </div>
+            </div>
 
-        <!-- Music -->
-        <section id="page-music" class="page">
-            <div class="page-head">
+            <div class="game-more">
+                <div>
+                    <div class="kicker">3D ball game</div>
+                    <h3>Obby Maker</h3>
+                    <p>Roll a ball through 3D obstacle courses, from basic training to ice, lava and upside-down levels. There are eleven official levels, and a level editor for building your own. Made with Three.js.</p>
+                </div>
+                <div class="actions">
+                    <button class="btn" type="button" data-play="/3dballgame/" data-title="Obby Maker">Play here</button>
+                    <a class="btn ghost" href="/3dballgame/" target="_blank" rel="noopener">Open in new tab</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music -->
+    <section id="page-music" class="page">
+        <div class="band">
+            <div class="wrap band-title">
                 <h1>Music</h1>
                 <p>Recordings and compositions.</p>
             </div>
+        </div>
+        <div class="wrap content">
             <div id="music-tracks" class="music-grid"></div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Code -->
-        <section id="page-code" class="page">
-            <div class="page-head">
+    <!-- Code -->
+    <section id="page-code" class="page">
+        <div class="band">
+            <div class="wrap band-title">
                 <h1>Code</h1>
                 <p>The source for my games and other projects is on GitHub.</p>
             </div>
+        </div>
+        <div class="wrap content">
             <ul class="repo-list">
                 <li>
                     <div>
                         <h3>Angel Ascent</h3>
-                        <p>An open-world platformer with no libraries. Graphics are drawn with Canvas 2D and all music and sound are generated with the Web Audio API. Started as a 13 KB entry for the js13k game jam.</p>
+                        <p>An open-world platformer with no libraries. Graphics are drawn with Canvas 2D and all music and sound are generated with the Web Audio API. It started as a 13 KB entry for the js13k game jam.</p>
                     </div>
                     <a href="https://github.com/neutrinocoder/js13k_unicorn_game" target="_blank" rel="noopener">View on GitHub</a>
                 </li>
                 <li>
                     <div>
-                        <h3>3D Ball Game</h3>
-                        <p>A 3D ball course built with Three.js, with collision detection and a procedurally generated track.</p>
+                        <h3>Obby Maker</h3>
+                        <p>A 3D obstacle course game and level editor built with React, Three.js and React Three Fiber.</p>
                     </div>
                     <a href="https://github.com/neutrinocoder/3dballgame" target="_blank" rel="noopener">View on GitHub</a>
                 </li>
             </ul>
-            <p style="margin-top: 1.5rem;"><a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">All projects on GitHub</a></p>
-        </section>
+            <p style="margin-top: 1.75rem;"><a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">All projects on GitHub</a></p>
+        </div>
+    </section>
 
-        <!-- About -->
-        <section id="page-about" class="page">
-            <div class="page-head">
+    <!-- About -->
+    <section id="page-about" class="page">
+        <div class="band">
+            <div class="wrap band-title">
                 <h1>About</h1>
             </div>
+        </div>
+        <div class="wrap content">
             <div class="about-body">
                 <p>I'm Aadit Mukhopadhyay. I'm interested in where philosophy, software and sound meet, so I write essays, make games and compose music.</p>
                 <p>You can find my code on <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a>.</p>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </div>
 </main>
 
-<footer class="site-footer">
+<footer class="band site-footer">
     <div class="wrap">
-        <span>© 2026 Aadit Mukhopadhyay</span>
-        <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a>
+        <a href="#" class="site-name"><span class="monogram" aria-hidden="true">A</span>Aadit Mukhopadhyay</a>
+        <span>© 2026 &nbsp;·&nbsp; <a href="https://github.com/neutrinocoder" target="_blank" rel="noopener">GitHub</a></span>
     </div>
 </footer>
 
@@ -710,7 +798,7 @@
     // Reading progress on essay pages only
     window.addEventListener('scroll', () => {
         const bar = document.getElementById('progress-bar');
-        if (!document.querySelector('.reader.active')) { bar.style.width = '0'; return; }
+        if (!document.querySelector('[data-reader].active')) { bar.style.width = '0'; return; }
         const max = document.documentElement.scrollHeight - window.innerHeight;
         bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
     }, { passive: true });
